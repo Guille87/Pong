@@ -11,7 +11,23 @@ Ideas y funcionalidades grandes a medio y largo plazo, sin fechas y sin compromi
 
 ## Ideas
 
-Todavía no hay ninguna anotada.
+### Interfaz
+
+- Rediseño del menú principal.
+- Menú de pausa.
+- Pantalla de opciones: volumen, pantalla completa, resolución y puntos para ganar.
+- Elección de controles por jugador.
+
+### Juego
+
+- Niveles de dificultad de la IA.
+- Música.
+- Variantes de campo con distintos obstáculos.
+
+### Publicación
+
+- Versiones descargables en GitHub Releases o itch.io.
+- Versión web.
 
 ## Ideas descartadas
 
