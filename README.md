@@ -2,7 +2,7 @@
 
 Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equipo, con palas controladas por la IA y obstáculos en el campo.
 
-**Versión:** 1.0, según los ajustes del proyecto (todavía sin etiqueta ni publicación; por confirmar).
+**Versión:** 0.6.0 (en desarrollo). El detalle de cada versión está en el [historial de cambios](CHANGELOG.md).
 
 ## Características
 
