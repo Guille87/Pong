@@ -4,7 +4,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## En proceso / siguiente
 
-- [ ] Añadir un servidor MCP para Unity para probar el juego desde el editor. Hecho cuando conecta y puede entrar en Play; su configuración local no se sube.
+- [ ] MCP para Unity: arrancar su servidor y registrarlo en local para probar desde el editor. Hecho cuando conecta y puede entrar en Play; su configuración no se sube.
 
 ## Por hacer
 
@@ -13,9 +13,10 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 - [ ] Menú: el botón «2 Jugadores vs 2IA» configura 2 jugadores contra 1 sola IA (modo 5). Hecho cuando las palas en pantalla coinciden con el texto.
 - [ ] `UIManager.cs`: en el modo 5 anuncia «JUGADOR 2 Y 4 GANAN» aunque no existe el jugador 4. Hecho cuando solo nombra a quienes juegan.
 - [ ] `MenuPrincipalManager.cs`: el clic de ratón configura el modo pero no empieza la partida. Hecho cuando el clic entra igual que `Enter`.
-- [ ] Cámara y campo (`MainScene`): con ortográfica 5 y palas en x = ±8, en 16:10 las palas quedan en el borde y en 4:3 fuera de pantalla. Hecho cuando el campo se ve entero en 4:3, 16:10, 16:9 y 21:9.
+- [ ] Cámara y campo (`MainScene`): en 16:10 las palas exteriores se ven cortadas por la mitad y en 4:3 quedan fuera de pantalla. Hecho cuando el campo se ve entero en 4:3, 16:10, 16:9 y 21:9.
 - [ ] Palas y obstáculos móviles: se mueven por `transform` sin `Rigidbody2D`. Hecho cuando usan cuerpos cinemáticos movidos en `FixedUpdate` y la pelota no los atraviesa.
 - [ ] No se puede volver de la partida al menú. Hecho cuando se puede cambiar de modo sin cerrar el juego.
+- [ ] Al volver a jugar con `R`, las palas se quedan donde terminaron. Hecho cuando vuelven al centro.
 
 ### Arquitectura del código
 
@@ -39,7 +40,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 - [ ] `Assets/`: agrupar el contenido propio en `Assets/_Project/` con `Scripts` por funcionalidad, y mover `DefaultVolumeProfile` y `UniversalRenderPipelineGlobalSettings` a `Settings/` (desde el editor, para conservar los `.meta`).
 - [ ] Quitar lo sobrante: `InputSystem_Actions.inputactions` (plantilla) si nada lo usa, `Settings/Scenes` y los paquetes que no se usan (Visual Scripting, Timeline, Multiplayer Center, Collab).
-- [ ] Icono del juego: elegir un diseño y asignarlo en los ajustes de Player.
+- [ ] Icono del juego: asignar el diseño elegido (`Assets/Art/Icon/icono.png`) en los ajustes de Player.
 - [ ] Añadir `.gitattributes` y `.editorconfig`.
 
 ### Integración continua
@@ -48,8 +49,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
-- [ ] Unity 6.7: abrir el proyecto sin errores en la consola y jugar una partida (compila para Windows; falta probarlo jugando).
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.
 - [ ] Modos con 2 o más humanos con mandos: cada mando mueve solo una pala.
 - [ ] Partida completa contra la IA hasta 10 puntos, reinicio y segunda partida.
-- [ ] Compilación para Windows: menú, partida, sonido y salida funcionan fuera del editor.
+- [ ] Compilación para Windows: comprobar que el sonido se oye fuera del editor.
