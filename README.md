@@ -69,3 +69,4 @@ ProjectSettings/  Ajustes del proyecto
 - [Tareas abiertas](TODO.md)
 - [Ideas a futuro](ROADMAP.md)
 - [Historial de cambios](CHANGELOG.md)
+- [Cómo contribuir](CONTRIBUTING.md)
