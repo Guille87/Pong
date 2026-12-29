@@ -5,7 +5,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 ## En proceso / siguiente
 
 - [ ] Actualizar el proyecto de Unity 6000.4.0f1 a 6000.7.1f1. Hecho cuando abre sin errores, se puede jugar una partida y README refleja la versión.
-- [ ] Añadir un servidor MCP para Unity para probar el juego desde el editor. Hecho cuando conecta y puede entrar en Play; su configuración local no se sube.
 
 ## Por hacer
 
