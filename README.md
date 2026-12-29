@@ -29,7 +29,7 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equip
 
 ## Cómo ejecutarlo
 
-1. Instala **Unity 6000.4.0f1** desde Unity Hub.
+1. Instala **Unity 6000.7.1f1** desde Unity Hub.
 2. Clona el repositorio:
 
    ```
@@ -43,9 +43,9 @@ Para compilarlo: **File > Build Profiles**, elige la plataforma y pulsa **Build*
 
 ## Tecnologías
 
-- Unity 6000.4.0f1
-- Universal Render Pipeline 2D (17.4.0)
-- Input System (1.19.0)
+- Unity 6000.7.1f1
+- Universal Render Pipeline 2D (17.7.0)
+- Input System (6.7.0)
 - TextMesh Pro
 - C#
 

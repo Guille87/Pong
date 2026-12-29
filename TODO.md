@@ -4,7 +4,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## En proceso / siguiente
 
-- [ ] Actualizar el proyecto de Unity 6000.4.0f1 a 6000.7.1f1. Hecho cuando abre sin errores, se puede jugar una partida y README refleja la versión.
 - [ ] Añadir un servidor MCP para Unity para probar el juego desde el editor. Hecho cuando conecta y puede entrar en Play; su configuración local no se sube.
 
 ## Por hacer
@@ -49,6 +48,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
+- [ ] Unity 6.7: abrir el proyecto sin errores en la consola y jugar una partida (compila para Windows; falta probarlo jugando).
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.
 - [ ] Modos con 2 o más humanos con mandos: cada mando mueve solo una pala.
 - [ ] Partida completa contra la IA hasta 10 puntos, reinicio y segunda partida.
