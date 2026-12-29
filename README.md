@@ -70,3 +70,7 @@ ProjectSettings/  Ajustes del proyecto
 - [Ideas a futuro](ROADMAP.md)
 - [Historial de cambios](CHANGELOG.md)
 - [Cómo contribuir](CONTRIBUTING.md)
+
+## Licencia
+
+[MIT](LICENSE) © Guillermo Amado Díaz · oSiRiS Studio. Las fuentes y recursos de TextMesh Pro incluidos en `Assets/TextMesh Pro/` tienen sus propias licencias.

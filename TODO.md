@@ -40,9 +40,8 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 - [ ] `Assets/`: agrupar el contenido propio en `Assets/_Project/` con `Scripts` por funcionalidad, y mover `DefaultVolumeProfile` y `UniversalRenderPipelineGlobalSettings` a `Settings/` (desde el editor, para conservar los `.meta`).
 - [ ] Quitar lo sobrante: `InputSystem_Actions.inputactions` (plantilla) si nada lo usa, `Settings/Scenes` y los paquetes que no se usan (Visual Scripting, Timeline, Multiplayer Center, Collab).
-- [ ] Ajustes de compilación: `companyName` sigue en `DefaultCompany` y no hay icono.
+- [ ] Icono del juego: elegir un diseño y asignarlo en los ajustes de Player.
 - [ ] Añadir `.gitattributes` y `.editorconfig`.
-- [ ] Elegir licencia: el repositorio es público y no tiene ninguna.
 
 ### Integración continua
 
