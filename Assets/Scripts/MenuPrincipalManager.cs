@@ -25,6 +25,8 @@ public class MenuPrincipalManager : MonoBehaviour
 
     void Start()
     {
+        Cursor.visible = true; // La partida lo oculta; en el menú se usa el ratón
+
         if (cursor != null) 
         {
             cursorImage = cursor.GetComponent<Image>();
@@ -34,6 +36,14 @@ public class MenuPrincipalManager : MonoBehaviour
         if (contenedorBotones == null) contenedorBotones = GetComponent<RectTransform>();
 
         EventSystem.current.SetSelectedGameObject(null);
+
+        // Se ejecuta después del OnClick del Inspector (SeleccionarModo), así que
+        // ratón, teclado y mando entran en la partida por el mismo camino
+        foreach (Button boton in contenedorBotones.GetComponentsInChildren<Button>())
+        {
+            GameObject objetivo = boton.gameObject;
+            boton.onClick.AddListener(() => ConfirmarSeleccion(objetivo));
+        }
 
         if (contenedorBotones.childCount > 0)
         {
@@ -58,6 +68,12 @@ public class MenuPrincipalManager : MonoBehaviour
     {
         if (seleccionando) return;
 
+        if (SalirPresionado())
+        {
+            Application.Quit();
+            return;
+        }
+
         ManejarNavegacionUI();
         ManejarEntradaConfirmar();
     }
@@ -77,34 +93,41 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    private bool SalirPresionado()
+    {
+        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        bool start = Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame;
+        return escape || start;
+    }
+
     private void ManejarEntradaConfirmar()
     {
         bool enterPresionado = Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame;
         bool espacioPresionado = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
         bool botonSurMando = Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame;
 
-        if (enterPresionado || espacioPresionado || botonSurMando)
+        if (ultimoSeleccionado != null && (enterPresionado || espacioPresionado || botonSurMando))
         {
             Button btn = ultimoSeleccionado.GetComponent<Button>();
             if (btn != null) btn.onClick.Invoke();
-            
-            ConfirmarSeleccion();
         }
     }
 
-    void ConfirmarSeleccion()
+    void ConfirmarSeleccion(GameObject objetivo)
     {
-        if (ultimoSeleccionado != null && !seleccionando)
-        {
-            StartCoroutine(EfectoParpadeoYEntrar());
-        }
+        if (seleccionando) return;
+
+        seleccionando = true;
+        ultimoSeleccionado = objetivo;
+        ActualizarPosicionCursor(objetivo);
+        // Bloquea más pulsaciones para que no cambie el modo durante el parpadeo
+        EventSystem.current.enabled = false;
+        StartCoroutine(EfectoParpadeoYEntrar());
     }
 
     IEnumerator EfectoParpadeoYEntrar()
     {
-        seleccionando = true;
-
-        for (int i = 0; i < parpadeos; i++)
+        for (int i = 0; i < parpadeos && cursorImage != null; i++)
         {
             cursorImage.enabled = false;
             yield return new WaitForSeconds(intervaloParpadeo);
@@ -176,7 +199,7 @@ public class MenuPrincipalManager : MonoBehaviour
                 break;
             case 5: // 2 Jugadores vs IA
                 ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.IA, 
-                                GameSettings.ControlType.Humano, GameSettings.ControlType.Desactivado);
+                                GameSettings.ControlType.Humano, GameSettings.ControlType.IA);
                 break;
             case 6: // 2 Jugadores vs 1 Jugador 1 IA
                 ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.Humano, 

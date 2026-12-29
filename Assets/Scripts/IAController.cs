@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class IAController : MonoBehaviour
 {
     [SerializeField] private float velocidad = 10f;
@@ -10,6 +11,12 @@ public class IAController : MonoBehaviour
     private const float MIN_Y = -4.3f;
 
     private bool esEquipoIzquierdo;
+    private Rigidbody2D rb;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
     void Start()
     {
@@ -17,7 +24,7 @@ public class IAController : MonoBehaviour
         esEquipoIzquierdo = transform.position.x < 0;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (pelota == null)
         {
@@ -69,10 +76,10 @@ public class IAController : MonoBehaviour
         if (Mathf.Abs(diferenciaY) > margenError)
         {
             float direccion = diferenciaY > 0 ? 1 : -1;
-            float nuevaY = transform.position.y + (direccion * velocidad * Time.deltaTime);
+            float nuevaY = transform.position.y + (direccion * velocidad * Time.fixedDeltaTime);
             
             nuevaY = Mathf.Clamp(nuevaY, MIN_Y, MAX_Y);
-            transform.position = new Vector3(transform.position.x, nuevaY, transform.position.z);
+            rb.MovePosition(new Vector2(rb.position.x, nuevaY));
         }
     }
 }

@@ -17,6 +17,8 @@ public class PelotaController : MonoBehaviour
     Rigidbody2D rb;
     private Coroutine corrutinaLanzamiento;
     private CameraShake camShake;
+    // Los cuerpos cinemáticos en movimiento alteran el rebote; la rapidez la fija el juego
+    private float rapidez;
 
     private const float MIN_ANG = 25f;
     private const float MAX_ANG = 40f;
@@ -34,6 +36,7 @@ public class PelotaController : MonoBehaviour
     void OnEnable()
     {
         rb.linearVelocity = Vector2.zero;
+        rb.position = Vector2.zero;
         transform.position = Vector2.zero;
     }
 
@@ -43,6 +46,7 @@ public class PelotaController : MonoBehaviour
         if (corrutinaLanzamiento != null) StopCoroutine(corrutinaLanzamiento);
         
         rb.linearVelocity = Vector2.zero;
+        rb.position = Vector2.zero;
         transform.position = Vector2.zero;
         corrutinaLanzamiento = StartCoroutine(LanzarPelota(direccionX));
     }
@@ -56,7 +60,8 @@ public class PelotaController : MonoBehaviour
         
         Vector2 direccionVector = new Vector2(Mathf.Cos(angulo) * direccionX, Mathf.Sin(angulo) * direccionY);
         
-        rb.linearVelocity = direccionVector * fuerzaInicial;
+        rapidez = fuerzaInicial;
+        rb.linearVelocity = direccionVector * rapidez;
         corrutinaLanzamiento = null;
     }
 
@@ -71,6 +76,7 @@ public class PelotaController : MonoBehaviour
         else if (collision.gameObject.CompareTag("Circulos"))
         {
             AudioManager.Instance.PlaySound(sfxWall, 0.2f);
+            MantenerRapidez();
             CorregirAnguloVertical();
             // Sacudida
             if (camShake != null) camShake.Shake(0.12f, 0.07f);
@@ -78,6 +84,7 @@ public class PelotaController : MonoBehaviour
         else
         {
             AudioManager.Instance.PlaySound(sfxWall, 0.2f);
+            MantenerRapidez();
         }
     }
 
@@ -117,16 +124,13 @@ public class PelotaController : MonoBehaviour
 
     private void IncrementarVelocidad()
     {
-        Vector2 nuevaVelocidad = rb.linearVelocity * multiplicadorVelocidad;
-        
-        if (nuevaVelocidad.magnitude <= velocidadMaxima)
-        {
-            rb.linearVelocity = nuevaVelocidad;
-        }
-        else
-        {
-            rb.linearVelocity = nuevaVelocidad.normalized * velocidadMaxima;
-        }
+        rapidez = Mathf.Min(rapidez * multiplicadorVelocidad, velocidadMaxima);
+        MantenerRapidez();
+    }
+
+    private void MantenerRapidez()
+    {
+        rb.linearVelocity = rb.linearVelocity.normalized * rapidez;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
