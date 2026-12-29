@@ -1,0 +1,12 @@
+name: Propuesta o tarea
+description: Una mejora, función nueva o tarea técnica
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: Qué propones y por qué
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Cómo se sabrá que está hecho

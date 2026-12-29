@@ -1,0 +1,78 @@
+# Changelog
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+## [Unreleased]
+
+## [0.6.0] - 2026-04-23
+
+### Added
+
+- Estela de la pelota.
+- Sacudida de cámara al golpear un obstáculo y al marcar gol.
+
+### Changed
+
+- La IA solo persigue la pelota cuando la tiene delante; si la tiene detrás, vuelve al centro.
+
+### Fixed
+
+- La pelota ya no acumula velocidad por lanzamientos repetidos ni se queda rebotando casi en horizontal.
+
+## [0.5.1] - 2026-04-23
+
+### Changed
+
+- Las palas tienen color según el equipo.
+
+### Fixed
+
+- La pelota ya no se queda rebotando casi en vertical contra los obstáculos.
+
+## [0.5.0] - 2026-04-23
+
+### Added
+
+- Menú principal con siete modos de juego, de 1 contra 1 a 2 contra 2.
+- Palas controladas por la IA.
+- Mensaje en pantalla para lanzar la pelota.
+
+### Changed
+
+- El mensaje de victoria distingue entre partidas individuales y por equipos.
+
+## [0.4.1] - 2026-04-23
+
+### Changed
+
+- La velocidad de la pelota tiene ahora un máximo.
+
+## [0.4.0] - 2026-04-22
+
+### Added
+
+- Soporte para mando.
+
+### Changed
+
+- El juego pasa a Unity 6.4.
+
+## [0.3.0] - 2024-11-24
+
+### Added
+
+- Fin de partida a los 10 puntos, con mensaje del ganador y reinicio con la tecla `R`.
+
+## [0.2.0] - 2024-11-24
+
+### Added
+
+- Efectos de sonido al golpear las palas y las paredes y al marcar gol.
+
+## [0.1.0] - 2024-11-24
+
+### Added
+
+- Partida de Pong con hasta cuatro palas, marcador y obstáculos fijos y móviles.
+- La pelota acelera con cada golpe de pala.
+- Lanzamiento con `Espacio` y salida con `Esc`.

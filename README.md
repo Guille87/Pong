@@ -1,0 +1,76 @@
+# Pong
+
+Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equipo, con palas controladas por la IA y obstáculos en el campo.
+
+**Versión:** 0.6.0 (en desarrollo). El detalle de cada versión está en el [historial de cambios](CHANGELOG.md).
+
+## Características
+
+- Siete modos de juego desde el menú principal, combinando jugadores humanos e IA en partidas de 1 contra 1 y 2 contra 2.
+- IA que persigue la pelota cuando la tiene delante y vuelve al centro cuando la tiene detrás.
+- La pelota acelera con cada golpe de pala, hasta una velocidad máxima, y deja estela.
+- Obstáculos circulares, fijos y móviles.
+- Sacudida de cámara al golpear un obstáculo y al marcar gol.
+- Efectos de sonido.
+- Gana el primer equipo que llega a 10 puntos.
+
+## Controles
+
+| Acción | Teclado | Mando |
+|---|---|---|
+| Jugador 1 (izquierda) | `W` / `S` | Cruceta arriba / abajo |
+| Jugador 2 (derecha) | `↑` / `↓` | Cruceta arriba / abajo |
+| Jugador 3 (izquierda) | `T` / `G` | Cruceta arriba / abajo |
+| Jugador 4 (derecha) | `O` / `L` | Cruceta arriba / abajo |
+| Elegir modo en el menú | `Enter` o `Espacio` | Botón inferior (A / ✕) |
+| Lanzar la pelota | `Espacio` | Botón inferior (A / ✕) |
+| Jugar otra vez al terminar | `R` | Botón superior (Y / △) |
+| Salir del juego | `Esc` | Start |
+
+## Cómo ejecutarlo
+
+1. Instala **Unity 6000.4.0f1** desde Unity Hub.
+2. Clona el repositorio:
+
+   ```
+   git clone https://github.com/Guille87/Pong.git
+   ```
+
+3. En Unity Hub, pulsa **Add** y elige la carpeta del proyecto.
+4. Abre `Assets/Scenes/MenuPrincipal.unity` y pulsa **Play**.
+
+Para compilarlo: **File > Build Profiles**, elige la plataforma y pulsa **Build**. Las dos escenas ya están en la lista, con el menú en primer lugar.
+
+## Tecnologías
+
+- Unity 6000.4.0f1
+- Universal Render Pipeline 2D (17.4.0)
+- Input System (1.19.0)
+- TextMesh Pro
+- C#
+
+## Estructura de carpetas
+
+```
+Assets/
+├── Fonts/        Fuente del juego
+├── Materials/    Material de la estela y material físico de la pelota
+├── Prefabs/      Palas, pelota, obstáculos y línea central
+├── Scenes/       MenuPrincipal y MainScene
+├── Scripts/      Código del juego
+├── Settings/     Ajustes de URP
+└── Sounds/       Efectos de sonido
+Packages/         Dependencias de Unity
+ProjectSettings/  Ajustes del proyecto
+```
+
+## Documentación
+
+- [Tareas abiertas](TODO.md)
+- [Ideas a futuro](ROADMAP.md)
+- [Historial de cambios](CHANGELOG.md)
+- [Cómo contribuir](CONTRIBUTING.md)
+
+## Licencia
+
+[MIT](LICENSE) © Guillermo Amado Díaz · oSiRiS Studio. Las fuentes y recursos de TextMesh Pro incluidos en `Assets/TextMesh Pro/` tienen sus propias licencias.

@@ -1,0 +1,22 @@
+name: Error
+description: Algo no funciona como debería
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: Qué ocurre
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Pasos para reproducirlo
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Qué esperabas
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versión del juego, sistema y resolución
