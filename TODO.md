@@ -4,7 +4,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## En proceso / siguiente
 
-- [ ] MCP para Unity: arrancar su servidor y registrarlo en local para probar desde el editor. Hecho cuando conecta y puede entrar en Play; su configuración no se sube.
 
 ## Por hacer
 
@@ -40,7 +39,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 - [ ] `Assets/`: agrupar el contenido propio en `Assets/_Project/` con `Scripts` por funcionalidad, y mover `DefaultVolumeProfile` y `UniversalRenderPipelineGlobalSettings` a `Settings/` (desde el editor, para conservar los `.meta`).
 - [ ] Quitar lo sobrante: `InputSystem_Actions.inputactions` (plantilla) si nada lo usa, `Settings/Scenes` y los paquetes que no se usan (Visual Scripting, Timeline, Multiplayer Center, Collab).
-- [ ] Icono del juego: asignar el diseño elegido (`Assets/Art/Icon/icono.png`) en los ajustes de Player.
 - [ ] Añadir `.gitattributes` y `.editorconfig`.
 
 ### Integración continua
@@ -49,6 +47,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
+- [ ] Icono: comprobar que el ejecutable compilado lo muestra.
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.
 - [ ] Modos con 2 o más humanos con mandos: cada mando mueve solo una pala.
 - [ ] Partida completa contra la IA hasta 10 puntos, reinicio y segunda partida.

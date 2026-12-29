@@ -53,6 +53,7 @@ Para compilarlo: **File > Build Profiles**, elige la plataforma y pulsa **Build*
 
 ```
 Assets/
+├── Art/          Icono del juego
 ├── Fonts/        Fuente del juego
 ├── Materials/    Material de la estela y material físico de la pelota
 ├── Prefabs/      Palas, pelota, obstáculos y línea central
