@@ -4,6 +4,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Added
+
+- Icono del juego.
+
+### Changed
+
+- El juego pasa a Unity 6.7.
+
 ## [0.6.0] - 2026-04-23
 
 ### Added
