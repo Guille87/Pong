@@ -34,7 +34,8 @@ namespace Pong
 
         private static readonly string[] NombresModos = { "Pantalla completa", "Sin bordes", "Ventana" };
 
-        private List<Vector2Int> tamanos;
+        private List<Vector2Int> todos;    // Los del monitor
+        private List<Vector2Int> visibles; // Los que se ofrecen en el modo elegido
 
         private static Vector2Int Monitor => new Vector2Int(Display.main.systemWidth, Display.main.systemHeight);
 
@@ -44,8 +45,9 @@ namespace Pong
             volumen.minValue = 0;
             volumen.maxValue = PasosVolumen;
 
-            modoPantalla.AlCambiar += _ => AplicarPantalla();
-            resolucion.AlCambiar += _ => AplicarPantalla();
+            // Al cambiar de modo se parte de la resolución del monitor
+            modoPantalla.AlCambiar += _ => AplicarPantalla(Monitor);
+            resolucion.AlCambiar += indice => AplicarPantalla(visibles[indice]);
             volumen.onValueChanged.AddListener(CambiarVolumen);
         }
 
@@ -60,11 +62,12 @@ namespace Pong
             bool sinBordes = Modos[modo] == FullScreenMode.FullScreenWindow;
             var pantalla = new Vector2Int(Screen.width, Screen.height);
 
-            tamanos = Ajustes.Tamanos(Screen.resolutions, sinBordes ? Monitor : pantalla, Monitor);
+            todos = Ajustes.Tamanos(Screen.resolutions, sinBordes ? Monitor : pantalla, Monitor);
+            if (!todos.Contains(Monitor)) todos.Add(Monitor);
 
             modoPantalla.Preparar(NombresModos, modo);
-            MostrarResolucion(sinBordes ? Monitor : pantalla, sinBordes);
-            if (sinBordes && pantalla != Monitor) AplicarPantalla();
+            Vector2Int tamano = MostrarResolucion(sinBordes ? Monitor : pantalla);
+            if (tamano != pantalla) Screen.SetResolution(tamano.x, tamano.y, Modos[modo]);
 
             volumen.SetValueWithoutNotify(Mathf.Round(Ajustes.Volumen * PasosVolumen));
             EscribirPorcentaje();
@@ -74,26 +77,33 @@ namespace Pong
         void OnDisable() => PlayerPrefs.Save();
 
         /// <summary>
-        /// Aplica el modo y la resolución elegidos. Sin bordes usa siempre la del monitor:
-        /// con otra menor, Unity estira la imagen y se ve borrosa.
+        /// Aplica el modo elegido con la resolución pedida, o con la mayor que admita.
         /// </summary>
-        private void AplicarPantalla()
+        private void AplicarPantalla(Vector2Int pedido)
         {
-            FullScreenMode modo = Modos[modoPantalla.Indice];
-            bool sinBordes = modo == FullScreenMode.FullScreenWindow;
-            Vector2Int tamano = sinBordes ? Monitor : tamanos[resolucion.Indice];
-
-            MostrarResolucion(tamano, sinBordes);
-            Screen.SetResolution(tamano.x, tamano.y, modo);
+            Vector2Int tamano = MostrarResolucion(pedido);
+            Screen.SetResolution(tamano.x, tamano.y, Modos[modoPantalla.Indice]);
         }
 
-        private void MostrarResolucion(Vector2Int tamano, bool fija)
+        /// <summary>
+        /// Rellena el selector de resolución según el modo. Sin bordes queda fijo en la del
+        /// monitor, porque con otra menor Unity estira la imagen y se ve borrosa. En ventana
+        /// solo se ofrecen las que caben.
+        /// </summary>
+        /// <returns>La resolución que queda elegida.</returns>
+        private Vector2Int MostrarResolucion(Vector2Int pedido)
         {
-            if (!tamanos.Contains(tamano)) tamanos.Add(tamano);
+            FullScreenMode modo = Modos[modoPantalla.Indice];
+            bool fija = modo == FullScreenMode.FullScreenWindow;
+            visibles = modo == FullScreenMode.Windowed ? Ajustes.TamanosDeVentana(todos, Monitor) : todos;
 
-            resolucion.Preparar(tamanos.Select(t => $"{t.x} × {t.y}").ToArray(), tamanos.IndexOf(tamano));
+            int indice = visibles.IndexOf(fija ? Monitor : pedido);
+            if (indice < 0) indice = visibles.Count - 1;
+
+            resolucion.Preparar(visibles.Select(t => $"{t.x} × {t.y}").ToArray(), indice);
             filaResolucion.interactable = !fija;
             filaResolucion.alpha = fija ? OpacidadBloqueada : 1f;
+            return visibles[indice];
         }
 
         private void CambiarVolumen(float pasos)

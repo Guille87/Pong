@@ -46,6 +46,18 @@ namespace Pong
             return tamanos;
         }
 
+        /// <summary>
+        /// Tamaños que caben en una ventana con su borde y su barra de título: los menores
+        /// que el monitor. Si no hay ninguno, se devuelven todos.
+        /// </summary>
+        /// <param name="tamanos">Tamaños posibles, de menor a mayor.</param>
+        /// <param name="monitor">Tamaño nativo del monitor.</param>
+        public static List<Vector2Int> TamanosDeVentana(List<Vector2Int> tamanos, Vector2Int monitor)
+        {
+            List<Vector2Int> caben = tamanos.FindAll(t => t.x < monitor.x && t.y < monitor.y);
+            return caben.Count > 0 ? caben : tamanos;
+        }
+
         /// <summary>Aplica el volumen guardado al arrancar el juego.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void AplicarAlArrancar() => AudioListener.volume = Volumen;

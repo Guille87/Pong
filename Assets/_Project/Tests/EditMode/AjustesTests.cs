@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -25,6 +26,16 @@ namespace Pong.Tests
             {
                 new Vector2Int(1280, 720), new Vector2Int(1366, 768), new Vector2Int(1600, 900), new Vector2Int(1920, 1080)
             }, tamanos);
+        }
+
+        [Test]
+        public void EnVentanaSoloSeOfrecenTamanosMenoresQueElMonitor()
+        {
+            var tamanos = new List<Vector2Int> { new Vector2Int(1280, 720), new Vector2Int(1920, 1080) };
+
+            var caben = Ajustes.TamanosDeVentana(tamanos, new Vector2Int(1920, 1080));
+
+            CollectionAssert.AreEqual(new[] { new Vector2Int(1280, 720) }, caben);
         }
     }
 }
