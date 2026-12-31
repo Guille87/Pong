@@ -26,4 +26,6 @@ Están en `Assets/_Project/Tests`. Antes de abrir un PR, lánzalos en **Window >
 
 ## Integración continua
 
-Solo se ejecutará en ramas `release/**` o a mano. Todavía no está configurada.
+El flujo «Tests» (`.github/workflows/tests.yml`) pasa las pruebas EditMode y PlayMode. Solo se ejecuta en ramas `release/**` o a mano, desde **Actions > Tests > Run workflow**.
+
+Necesita tres secretos del repositorio (**Settings > Secrets and variables > Actions**): `UNITY_LICENSE` (contenido del archivo `.ulf`), `UNITY_EMAIL` y `UNITY_PASSWORD`.
