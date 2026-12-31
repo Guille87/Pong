@@ -21,6 +21,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - El menú ofrece tres modos: un jugador contra la CPU, uno contra otro y cooperativo, para dos personas como máximo.
 - La máquina se llama «CPU» en lugar de «IA».
 - La CPU juega más como una persona: tarda en reaccionar, a veces calcula mal y ya se le puede ganar.
+- Las palas de la CPU aceleran y frenan, y afinan su posición según se acerca la pelota.
 - En cooperativo, el segundo jugador usa las flechas `↑` / `↓`.
 
 ### Fixed
