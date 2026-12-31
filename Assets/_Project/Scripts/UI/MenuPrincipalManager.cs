@@ -7,7 +7,7 @@ namespace Pong
 {
     /// <summary>
     /// Menú principal: cambia entre sus pantallas, guarda el modo elegido y entra en la partida.
-    /// La entrada propia está en EntradaMenu y la carga de escenas en Escenas.
+    /// La entrada propia está en EntradaMenu; la carga de escenas y el cierre, en Escenas.
     /// </summary>
     public class MenuPrincipalManager : MonoBehaviour
     {
@@ -65,7 +65,7 @@ namespace Pong
 
             botonJugar.onClick.AddListener(() => Abrir(modos, modos.PrimerBoton));
             botonVolver.onClick.AddListener(Volver);
-            botonSalir.onClick.AddListener(Application.Quit);
+            botonSalir.onClick.AddListener(Escenas.SalirDelJuego);
 
             // Enter, mando y ratón llegan por onClick; Espacio también, a través de Submit
             foreach (BotonModo botonModo in modos.GetComponentsInChildren<BotonModo>(true))
@@ -114,7 +114,7 @@ namespace Pong
             if (entrando) return;
 
             if (actual == modos) Volver();
-            else Application.Quit();
+            else Escenas.SalirDelJuego();
         }
 
         private void ConfirmarSeleccionado()
