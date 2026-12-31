@@ -27,7 +27,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
-- [ ] Pelota: oír los rebotes y el gol, y ver la sacudida al golpear un obstáculo y al marcar.
 - [ ] Con ratón y mando reales: entrar en cada modo desde el menú, volver con `Esc`/Start y salir desde el menú.
 - [ ] Obstáculos móviles: jugar una partida y comprobar que los rebotes se sienten bien.
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.
