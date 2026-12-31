@@ -1,7 +1,12 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-/// <summary>Dirige la partida: saque, puntuación, victoria, reinicio y vuelta al menú.</summary>
+/// <summary>Momento en el que está la partida.</summary>
+public enum EstadoPartida { EsperandoSaque, EnJuego, Terminada }
+
+/// <summary>
+/// Dirige la partida: saque, puntos, victoria, reinicio y vuelta al menú.
+/// La puntuación está en Marcador y la entrada en EntradaPartida.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     [Header("Referencias")]
@@ -11,101 +16,98 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PelotaController pelota;
     [Tooltip("Configurador de las palas, usado para recolocarlas al reiniciar.")]
     [SerializeField] private PaddleSetup palas;
+    [Tooltip("Acciones de saque, reinicio y salida.")]
+    [SerializeField] private EntradaPartida entrada;
 
     [Header("Ajustes")]
     [Tooltip("Puntos que necesita un lado para ganar la partida.")]
     [Min(1)]
     [SerializeField] private int puntosParaGanar = 10;
 
-    private int p1Score;
-    private int p2Score;
-    private bool juegoEnCurso = false;
-    private bool partidaTerminada = false;
+    private Marcador marcador;
 
-    /// <summary>Oculta el cursor y deja la partida lista para el primer saque.</summary>
+    /// <summary>Momento actual de la partida.</summary>
+    public EstadoPartida Estado { get; private set; }
+
+    void Awake()
+    {
+        marcador = new Marcador(puntosParaGanar);
+    }
+
+    void OnEnable()
+    {
+        entrada.AlLanzar += Sacar;
+        entrada.AlReiniciar += Reiniciar;
+        entrada.AlSalir += Salir;
+    }
+
+    void OnDisable()
+    {
+        entrada.AlLanzar -= Sacar;
+        entrada.AlReiniciar -= Reiniciar;
+        entrada.AlSalir -= Salir;
+    }
+
     void Start()
     {
         Cursor.visible = false;
-        PrepararMenuInicio();
+        PrepararSaque();
     }
 
+    /// <summary>Punto para la izquierda. Lo llama la portería derecha desde el Inspector.</summary>
+    public void SumarPuntoP1() => ProcesarPunto(Lado.Izquierdo);
+
+    /// <summary>Punto para la derecha. Lo llama la portería izquierda desde el Inspector.</summary>
+    public void SumarPuntoP2() => ProcesarPunto(Lado.Derecho);
+
     /// <summary>Pone el marcador a cero, oculta la pelota y recoloca las palas.</summary>
-    private void PrepararMenuInicio()
+    private void PrepararSaque()
     {
-        p1Score = 0;
-        p2Score = 0;
-        juegoEnCurso = false;
-        partidaTerminada = false;
-        uiManager.ActualizarPuntuacion(0, 0);
+        Estado = EstadoPartida.EsperandoSaque;
+        marcador.Reiniciar();
+        uiManager.ActualizarPuntuacion(marcador.Izquierdo, marcador.Derecho);
         uiManager.OcultarMensajes();
         uiManager.ToggleStartText(true);
         pelota.gameObject.SetActive(false);
         palas.Recolocar();
     }
 
-    /// <summary>Punto para la izquierda. Lo llama la portería derecha desde el Inspector.</summary>
-    public void SumarPuntoP1() => ProcesarPunto(ref p1Score, 1);
-    /// <summary>Punto para la derecha. Lo llama la portería izquierda desde el Inspector.</summary>
-    public void SumarPuntoP2() => ProcesarPunto(ref p2Score, -1);
-
-    /// <summary>Suma el punto y decide si la partida termina o se saca de nuevo.</summary>
-    private void ProcesarPunto(ref int score, int direccionSiguienteSaque)
+    /// <summary>Primer saque, hacia un lado al azar.</summary>
+    private void Sacar()
     {
-        score++;
-        uiManager.ActualizarPuntuacion(p1Score, p2Score);
+        if (Estado != EstadoPartida.EsperandoSaque) return;
 
-        if (score >= puntosParaGanar)
-        {
-            int ganador = (p1Score >= puntosParaGanar) ? 1 : 2;
-            TerminarJuego(ganador);
-        }
-        else
-        {
-            pelota.LanzarDesdeCentro(direccionSiguienteSaque);
-        }
+        Estado = EstadoPartida.EnJuego;
+        pelota.gameObject.SetActive(true);
+        uiManager.ToggleStartText(false);
+        pelota.LanzarDesdeCentro(Random.value > 0.5f ? 1 : -1);
     }
 
-    /// <summary>Detiene la partida y muestra quién ha ganado (1 izquierda, 2 derecha).</summary>
-    private void TerminarJuego(int ganador)
+    /// <summary>Suma el punto y decide si la partida termina o se saca de nuevo.</summary>
+    private void ProcesarPunto(Lado lado)
     {
-        juegoEnCurso = false;
-        partidaTerminada = true;
+        if (Estado != EstadoPartida.EnJuego) return;
+
+        marcador.Anotar(lado);
+        uiManager.ActualizarPuntuacion(marcador.Izquierdo, marcador.Derecho);
+
+        if (marcador.Ganador is Lado ganador) Terminar(ganador);
+        // El saque va hacia quien ha encajado el punto
+        else pelota.LanzarDesdeCentro(lado == Lado.Izquierdo ? 1 : -1);
+    }
+
+    private void Terminar(Lado ganador)
+    {
+        Estado = EstadoPartida.Terminada;
         pelota.gameObject.SetActive(false);
         uiManager.MostrarMensajeVictoria(ganador);
     }
 
-    /// <summary>Entrada de reinicio: solo actúa con la partida terminada.</summary>
-    /// <param name="context">Contexto de la acción de reinicio.</param>
-    public void OnReiniciar(InputAction.CallbackContext context)
+    private void Reiniciar()
     {
-        if (context.started && partidaTerminada) ReiniciarPartida();
+        if (Estado == EstadoPartida.Terminada) PrepararSaque();
     }
 
-    /// <summary>Entrada de salida: vuelve al menú; el juego se cierra desde allí.</summary>
-    /// <param name="context">Contexto de la acción de salida.</param>
-    public void OnSalir(InputAction.CallbackContext context)
-    {
-        // Desde la partida se vuelve al menú; el juego se cierra desde allí
-        if (context.started) Escenas.CargarMenu();
-    }
-
-    /// <summary>Entrada de saque: inicia la partida hacia un lado al azar.</summary>
-    /// <param name="context">Contexto de la acción de saque.</param>
-    public void OnLanzar(InputAction.CallbackContext context)
-    {
-        if (context.started && !juegoEnCurso && !partidaTerminada)
-        {
-            juegoEnCurso = true;
-            pelota.gameObject.SetActive(true);
-            uiManager.ToggleStartText(false);
-
-            int direccionAleatoria = Random.value > 0.5f ? 1 : -1;
-            pelota.LanzarDesdeCentro(direccionAleatoria);
-        }
-    }
-
-    private void ReiniciarPartida()
-    {
-        PrepararMenuInicio();
-    }
+    // Desde la partida se vuelve al menú; el juego se cierra desde allí
+    private void Salir() => Escenas.CargarMenu();
 }

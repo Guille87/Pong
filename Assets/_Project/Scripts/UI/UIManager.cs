@@ -34,16 +34,16 @@ public class UIManager : MonoBehaviour
         tmpStartText.gameObject.SetActive(visible);
     }
 
-    /// <summary>Anuncia el ganador (1 izquierda, 2 derecha), en plural si se juega por equipos.</summary>
-    /// <param name="ganador">1 izquierda, 2 derecha.</param>
-    public void MostrarMensajeVictoria(int ganador)
+    /// <summary>Anuncia el ganador, en plural si se juega por equipos.</summary>
+    /// <param name="ganador">Lado que ha ganado.</param>
+    public void MostrarMensajeVictoria(Lado ganador)
     {
         tmpWinText.gameObject.SetActive(true);
         tmpRestartText.gameObject.SetActive(true);
 
         bool esModoEquipos = GameSettings.Modo != null && GameSettings.Modo.EsPorEquipos;
 
-        if (ganador == 1)
+        if (ganador == Lado.Izquierdo)
         {
             tmpWinText.text = esModoEquipos ? "JUGADOR 1 Y 3 GANAN" : "JUGADOR 1 GANA";
         }
