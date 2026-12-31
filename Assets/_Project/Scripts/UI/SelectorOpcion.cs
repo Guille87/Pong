@@ -8,7 +8,7 @@ namespace Pong
 {
     /// <summary>
     /// Fila de opciones con varios valores. Se cambia con izquierda y derecha, con
-    /// Enter o el botón inferior del mando, o haciendo clic en una mitad de la fila.
+    /// Enter o el botón inferior del mando, o haciendo clic en una de las flechas que rodean el valor.
     /// </summary>
     public class SelectorOpcion : Selectable, IPointerClickHandler, ISubmitHandler
     {
@@ -54,13 +54,16 @@ namespace Pong
             else base.OnMove(eventData);
         }
 
-        /// <summary>Con clic: la mitad izquierda retrocede y la derecha avanza.</summary>
+        /// <summary>
+        /// Con clic sobre el valor: a la izquierda de su centro retrocede y a la derecha
+        /// avanza. Un clic en la etiqueta no cambia nada.
+        /// </summary>
         /// <param name="eventData">Datos del puntero.</param>
         public void OnPointerClick(PointerEventData eventData)
         {
-            var fila = (RectTransform)transform;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(fila, eventData.position, eventData.pressEventCamera, out Vector2 punto);
-            Cambiar(punto.x < fila.rect.center.x ? -1 : 1);
+            RectTransform zona = valor.rectTransform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(zona, eventData.position, eventData.pressEventCamera, out Vector2 punto);
+            if (punto.x >= zona.rect.xMin) Cambiar(punto.x < zona.rect.center.x ? -1 : 1);
         }
 
         /// <summary>Enter o el botón inferior pasan a la siguiente.</summary>

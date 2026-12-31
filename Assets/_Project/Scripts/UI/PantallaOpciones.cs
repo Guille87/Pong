@@ -27,7 +27,8 @@ namespace Pong
 
         void Awake()
         {
-            tamanos = Ajustes.Tamanos(Screen.resolutions, new Vector2Int(Screen.width, Screen.height));
+            tamanos = Ajustes.Tamanos(Screen.resolutions, new Vector2Int(Screen.width, Screen.height),
+                                      new Vector2Int(Display.main.systemWidth, Display.main.systemHeight));
 
             modoPantalla.Preparar(new[] { "Pantalla completa", "Ventana" }, Screen.fullScreen ? 0 : 1);
             resolucion.Preparar(tamanos.Select(t => $"{t.x} × {t.y}").ToArray(),

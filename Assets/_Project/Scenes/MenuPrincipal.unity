@@ -1037,7 +1037,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -1269,7 +1269,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -2124,7 +2124,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -2506,7 +2506,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -3107,7 +3107,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -3449,7 +3449,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -3875,7 +3875,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -4170,7 +4170,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -4397,7 +4397,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -4786,7 +4786,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -4873,7 +4873,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
-    m_HighlightedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
+    m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}

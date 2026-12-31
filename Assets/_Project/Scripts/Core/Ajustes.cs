@@ -23,19 +23,23 @@ namespace Pong
         }
 
         /// <summary>
-        /// Tamaños de pantalla sin repetir (Unity da uno por cada frecuencia de refresco),
-        /// de menor a mayor. El actual se incluye siempre.
+        /// Tamaños de pantalla con la proporción del monitor, sin repetir (Unity da uno por
+        /// cada frecuencia de refresco) y de menor a mayor. El actual se incluye siempre.
+        /// Con otra proporción, en pantalla completa la imagen se encogería y movería.
         /// </summary>
         /// <param name="disponibles">Resoluciones que admite el monitor.</param>
         /// <param name="actual">Tamaño que se está usando.</param>
-        public static List<Vector2Int> Tamanos(IEnumerable<Resolution> disponibles, Vector2Int actual)
+        /// <param name="monitor">Tamaño nativo del monitor.</param>
+        public static List<Vector2Int> Tamanos(IEnumerable<Resolution> disponibles, Vector2Int actual, Vector2Int monitor)
         {
             var tamanos = new List<Vector2Int> { actual };
 
             foreach (Resolution resolucion in disponibles)
             {
                 var tamano = new Vector2Int(resolucion.width, resolucion.height);
-                if (!tamanos.Contains(tamano)) tamanos.Add(tamano);
+                // El margen admite tamaños como 1366 × 768, que no son 16:9 exactos
+                float diferencia = Mathf.Abs((float)tamano.x / tamano.y - (float)monitor.x / monitor.y);
+                if (diferencia < 0.01f && !tamanos.Contains(tamano)) tamanos.Add(tamano);
             }
 
             tamanos.Sort((a, b) => a.x != b.x ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
