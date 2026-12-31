@@ -14,7 +14,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Organización del proyecto
 
-- [ ] Quitar los paquetes que no se usan (Visual Scripting, Timeline, Multiplayer Center, Collab).
 
 ### Integración continua
 
