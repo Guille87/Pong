@@ -13,6 +13,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - El juego pasa a Unity 6.7.
 - `Esc` (o Start en el mando) durante la partida vuelve al menú; desde el menú cierra el juego.
 - En pantallas que no son 16:9 se muestran franjas negras para que el campo se vea entero.
+- Los textos de la partida y los marcadores están centrados.
+- Los mensajes dicen «ESPACIO» en lugar de «SPACE» e indican también el botón del mando.
+- Los modos del menú escriben «IA» de la misma forma.
 
 ### Fixed
 

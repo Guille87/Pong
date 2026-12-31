@@ -11,8 +11,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Escenas e interfaz
 
-- [ ] `MainScene`: centrar `Win`, `Restart` y `Start` (están desplazados en x) y colocar los dos marcadores en simetría.
-- [ ] Textos: unificar «1IA», «2 IA» y «2IA»; cambiar «SPACE» por «ESPACIO»; indicar también los botones del mando.
 
 ### Organización del proyecto
 
@@ -24,6 +22,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
+- [ ] Textos: ver centrados los mensajes y marcadores, y comprobar con un mando que `A` saca y `Y` reinicia.
 - [ ] Ajustes: jugar una partida y comprobar que el saque, los rebotes y la sacudida se sienten igual que antes.
 - [ ] Con ratón y mando reales: entrar en cada modo desde el menú, volver con `Esc`/Start y salir desde el menú.
 - [ ] Obstáculos móviles: jugar una partida y comprobar que los rebotes se sienten bien.
