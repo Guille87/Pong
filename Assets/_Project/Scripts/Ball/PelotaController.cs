@@ -28,13 +28,32 @@ namespace Pong
         [Min(0f)]
         [SerializeField] private float delayLanzamiento = 1f;
 
+        [Header("Ángulo de saque")]
+        [Tooltip("Ángulo mínimo respecto a la horizontal, en grados.")]
+        [Range(0f, 89f)]
+        [SerializeField] private float anguloSaqueMinimo = 25f;
+        [Tooltip("Ángulo máximo respecto a la horizontal, en grados.")]
+        [Range(0f, 89f)]
+        [SerializeField] private float anguloSaqueMaximo = 40f;
+
+        [Header("Corrección de rebotes")]
+        [Tooltip("Por debajo de esta velocidad horizontal se considera un rebote casi vertical.")]
+        [Min(0f)]
+        [SerializeField] private float minimoHorizontal = 3f;
+        [Tooltip("Velocidad horizontal que se da a un rebote casi vertical, antes de reajustar la rapidez.")]
+        [Min(0f)]
+        [SerializeField] private float empujeHorizontal = 5f;
+        [Tooltip("Por debajo de esta velocidad vertical se considera un rebote casi horizontal.")]
+        [Min(0f)]
+        [SerializeField] private float minimoVertical = 0.5f;
+        [Tooltip("Velocidad vertical que se da a un rebote casi horizontal, antes de reajustar la rapidez.")]
+        [Min(0f)]
+        [SerializeField] private float empujeVertical = 1.5f;
+
         Rigidbody2D rb;
         private Coroutine corrutinaLanzamiento;
         // Los cuerpos cinemáticos en movimiento alteran el rebote; la rapidez la fija el juego
         private float rapidez;
-
-        private const float MIN_ANG = 25f;
-        private const float MAX_ANG = 40f;
 
         /// <summary>La pelota ha chocado o ha entrado en una portería.</summary>
         public event Action<TipoGolpe> AlGolpear;
@@ -70,7 +89,7 @@ namespace Pong
         {
             yield return new WaitForSeconds(delayLanzamiento);
 
-            float angulo = Random.Range(MIN_ANG, MAX_ANG) * Mathf.Deg2Rad;
+            float angulo = Random.Range(anguloSaqueMinimo, anguloSaqueMaximo) * Mathf.Deg2Rad;
             int direccionY = Random.value > 0.5f ? 1 : -1;
 
             Vector2 direccionVector = new Vector2(Mathf.Cos(angulo) * direccionX, Mathf.Sin(angulo) * direccionY);
@@ -115,19 +134,19 @@ namespace Pong
 
             // Si el movimiento horizontal (X) es muy pequeño comparado con el vertical (Y)
             // significa que la pelota está rebotando casi verticalmente.
-            if (Mathf.Abs(vel.x) < 3f) 
+            if (Mathf.Abs(vel.x) < minimoHorizontal)
             {
                 // Le damos un impulso mínimo en X para que avance hacia un lado
                 // Si vel.x es casi 0, usamos la posición para saber si mandarla a la derecha o izquierda
-                float direccionX = (vel.x >= 0) ? 5f : -5f;
+                float direccionX = (vel.x >= 0) ? empujeHorizontal : -empujeHorizontal;
                 vel.x = direccionX;
                 necesitaAjuste = true;
             }
 
-            if (Mathf.Abs(vel.y) < 0.5f)
+            if (Mathf.Abs(vel.y) < minimoVertical)
             {
                 // Le damos un pequeño empujón hacia arriba o abajo aleatoriamente
-                float nuevaY = (Random.value > 0.5f) ? 1.5f : -1.5f;
+                float nuevaY = (Random.value > 0.5f) ? empujeVertical : -empujeVertical;
                 vel.y = nuevaY;
                 necesitaAjuste = true;
             }
