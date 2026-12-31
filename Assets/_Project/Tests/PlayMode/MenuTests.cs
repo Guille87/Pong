@@ -44,6 +44,27 @@ namespace Pong.Tests
             Assert.AreEqual("BotonJugar", Seleccionado());
         }
 
+        [UnityTest]
+        public IEnumerator ElVolumenDeOpcionesSeAplicaYSeGuarda()
+        {
+            float anterior = Ajustes.Volumen; // Para no cambiar las preferencias de quien lanza el test
+
+            Pulsar("BotonOpciones");
+            yield return null;
+            Assert.AreEqual("FilaModoPantalla", Seleccionado());
+
+            Slider volumen = Object.FindAnyObjectByType<Slider>();
+            volumen.value = anterior > 0.5f ? 3 : 7;
+
+            Assert.AreEqual(volumen.value / 10f, AudioListener.volume, 0.001f);
+            Assert.AreEqual(volumen.value / 10f, Ajustes.Volumen, 0.001f);
+            Ajustes.Volumen = anterior;
+
+            Pulsar("BotonVolverOpciones");
+            yield return null;
+            Assert.AreEqual("BotonOpciones", Seleccionado());
+        }
+
         private static void Pulsar(string boton) => GameObject.Find(boton).GetComponent<Button>().onClick.Invoke();
 
         private static string Seleccionado() => EventSystem.current.currentSelectedGameObject.name;

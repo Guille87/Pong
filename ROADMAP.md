@@ -15,7 +15,7 @@ Ideas y funcionalidades grandes a medio y largo plazo, sin fechas y sin compromi
 
 - Rediseño del menú principal.
 - Menú de pausa.
-- Pantalla de opciones: deslizadores de volumen, resolución, pantalla completa o modo ventana y puntos para ganar.
+- En Opciones: puntos para ganar y volumen separado por música y efectos.
 - Opciones de accesibilidad para activar o quitar efectos, como la sacudida de cámara.
 - Mensajes que indiquen la tecla o el botón del mando según lo que se esté usando.
 - Elección de controles por jugador.

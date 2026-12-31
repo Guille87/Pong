@@ -18,6 +18,7 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la
 - Obstáculos circulares, fijos y móviles.
 - Sacudida de cámara al golpear un obstáculo y al marcar gol.
 - Efectos de sonido.
+- Opciones de pantalla completa o ventana, resolución y volumen.
 - Gana el primer equipo que llega a 10 puntos.
 
 ## Controles
@@ -28,6 +29,7 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la
 | Jugador 2 (derecha, en versus) | `↑` / `↓` | Cruceta arriba / abajo |
 | Compañero en cooperativo (izquierda) | `↑` / `↓` | Cruceta arriba / abajo |
 | Elegir en el menú | `Enter`, `Espacio` o clic | Botón inferior (A / ✕) |
+| Cambiar un valor en Opciones | `←` / `→` o clic | Cruceta izquierda / derecha |
 | Volver a la pantalla anterior del menú | `Esc` | Botón derecho (B / ○) o Start |
 | Lanzar la pelota | `Espacio` | Botón inferior (A / ✕) |
 | Jugar otra vez al terminar | `R` | Botón superior (Y / △) |
