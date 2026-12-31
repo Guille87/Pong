@@ -41,11 +41,8 @@ public class UIManager : MonoBehaviour
         tmpWinText.gameObject.SetActive(true);
         tmpRestartText.gameObject.SetActive(true);
 
-        // Comprobamos si el modo de juego es 2vs2 mirando las palas secundarias
-        // Si P3 o P4 no están desactivados, es que es modo equipos.
-        bool esModoEquipos = GameSettings.P3 != GameSettings.ControlType.Desactivado || 
-                             GameSettings.P4 != GameSettings.ControlType.Desactivado;
-        
+        bool esModoEquipos = GameSettings.Modo != null && GameSettings.Modo.EsPorEquipos;
+
         if (ganador == 1)
         {
             tmpWinText.text = esModoEquipos ? "JUGADOR 1 Y 3 GANAN" : "JUGADOR 1 GANA";

@@ -766,6 +766,7 @@ GameObject:
   - component: {fileID: 458057750}
   - component: {fileID: 458057749}
   - component: {fileID: 458057748}
+  - component: {fileID: 458057751}
   m_Layer: 5
   m_Name: Boton1vs1
   m_TagString: Untagged
@@ -837,19 +838,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 458057749}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &458057749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -888,6 +877,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 458057746}
   m_CullTransparentMesh: 1
+--- !u!114 &458057751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458057746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: e6d292d7bcff2694e8197b7b363208a7, type: 2}
+  margenClic: 120
 --- !u!1 &468772594
 GameObject:
   m_ObjectHideFlags: 0
@@ -1124,6 +1127,7 @@ GameObject:
   - component: {fileID: 715523190}
   - component: {fileID: 715523189}
   - component: {fileID: 715523188}
+  - component: {fileID: 715523191}
   m_Layer: 5
   m_Name: Boton2vs1yIA
   m_TagString: Untagged
@@ -1195,19 +1199,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 715523189}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 6
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &715523189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1246,6 +1238,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 715523186}
   m_CullTransparentMesh: 1
+--- !u!114 &715523191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715523186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: a1fed36a3ad064249b3312061a9754ee, type: 2}
+  margenClic: 120
 --- !u!1 &727363044
 GameObject:
   m_ObjectHideFlags: 0
@@ -1364,6 +1370,7 @@ GameObject:
   - component: {fileID: 766225214}
   - component: {fileID: 766225213}
   - component: {fileID: 766225212}
+  - component: {fileID: 766225215}
   m_Layer: 5
   m_Name: Boton2vsIA
   m_TagString: Untagged
@@ -1435,19 +1442,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 766225213}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &766225213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1486,6 +1481,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 766225210}
   m_CullTransparentMesh: 1
+--- !u!114 &766225215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766225210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: 8dda936f9cc376e448571018b17d0716, type: 2}
+  margenClic: 120
 --- !u!1 &851199308
 GameObject:
   m_ObjectHideFlags: 0
@@ -1498,6 +1507,7 @@ GameObject:
   - component: {fileID: 851199312}
   - component: {fileID: 851199311}
   - component: {fileID: 851199310}
+  - component: {fileID: 851199313}
   m_Layer: 5
   m_Name: Boton1vs1yIA
   m_TagString: Untagged
@@ -1569,19 +1579,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 851199311}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 4
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &851199311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1620,6 +1618,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 851199308}
   m_CullTransparentMesh: 1
+--- !u!114 &851199313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851199308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: c4422b1955600c547948a1828f0d75ff, type: 2}
+  margenClic: 120
 --- !u!1 &1039238212
 GameObject:
   m_ObjectHideFlags: 0
@@ -1771,6 +1783,7 @@ GameObject:
   - component: {fileID: 1152051573}
   - component: {fileID: 1152051572}
   - component: {fileID: 1152051571}
+  - component: {fileID: 1152051574}
   m_Layer: 5
   m_Name: Boton1y1IAvs2IA
   m_TagString: Untagged
@@ -1842,19 +1855,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1152051572}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1152051572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1893,6 +1894,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1152051569}
   m_CullTransparentMesh: 1
+--- !u!114 &1152051574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152051569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: 70e6dcc987bb6a445af6a69984d4a72e, type: 2}
+  margenClic: 120
 --- !u!1 &1524366019
 GameObject:
   m_ObjectHideFlags: 0
@@ -2230,6 +2245,7 @@ GameObject:
   - component: {fileID: 1809805990}
   - component: {fileID: 1809805989}
   - component: {fileID: 1809805988}
+  - component: {fileID: 1809805991}
   m_Layer: 5
   m_Name: Boton2vs2
   m_TagString: Untagged
@@ -2301,19 +2317,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1809805989}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 7
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1809805989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2352,6 +2356,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1809805986}
   m_CullTransparentMesh: 1
+--- !u!114 &1809805991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809805986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: 3f381e2db7986a04382824683c7b7fa4, type: 2}
+  margenClic: 120
 --- !u!1 &1974616888
 GameObject:
   m_ObjectHideFlags: 0
@@ -2440,6 +2458,7 @@ GameObject:
   - component: {fileID: 2021231346}
   - component: {fileID: 2021231345}
   - component: {fileID: 2021231344}
+  - component: {fileID: 2021231347}
   m_Layer: 5
   m_Name: Boton1vsIA
   m_TagString: Untagged
@@ -2511,19 +2530,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2021231345}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1609800692}
-        m_TargetAssemblyTypeName: MenuPrincipalManager, Assembly-CSharp
-        m_MethodName: SeleccionarModo
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &2021231345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2562,6 +2569,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2021231342}
   m_CullTransparentMesh: 1
+--- !u!114 &2021231347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021231342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  modo: {fileID: 11400000, guid: 90843e4007d748a48b355550daae4c63, type: 2}
+  margenClic: 120
 --- !u!1 &2024668583
 GameObject:
   m_ObjectHideFlags: 0

@@ -46,8 +46,7 @@ public class MenuPrincipalManager : MonoBehaviour
 
         EventSystem.current.SetSelectedGameObject(null);
 
-        // Se ejecuta después del OnClick del Inspector (SeleccionarModo), así que
-        // ratón, teclado y mando entran en la partida por el mismo camino
+        // Ratón, teclado y mando entran en la partida por el mismo camino: onClick
         foreach (Button boton in contenedorBotones.GetComponentsInChildren<Button>())
         {
             GameObject objetivo = boton.gameObject;
@@ -132,6 +131,14 @@ public class MenuPrincipalManager : MonoBehaviour
     {
         if (seleccionando) return;
 
+        BotonModo botonModo = objetivo.GetComponent<BotonModo>();
+        if (botonModo == null || botonModo.Modo == null)
+        {
+            Debug.LogError($"El botón {objetivo.name} no tiene un modo de juego asignado.", objetivo);
+            return;
+        }
+
+        GameSettings.Modo = botonModo.Modo;
         seleccionando = true;
         ultimoSeleccionado = objetivo;
         ActualizarPosicionCursor(objetivo);
@@ -189,57 +196,5 @@ public class MenuPrincipalManager : MonoBehaviour
                 cursor.position = new Vector3(posicionInicioTextoMundo.x - margenAdicional, objetivo.transform.position.y, objetivo.transform.position.z);
             }
         }
-    }
-
-    /// <summary>
-    /// Guarda en GameSettings el modo de juego (del 1 al 7).
-    /// Lo llama el OnClick de cada botón desde el Inspector.
-    /// </summary>
-    /// <param name="modoID">Número del modo, del 1 al 7.</param>
-    public void SeleccionarModo(int modoID)
-    {
-        // Usamos un switch para configurar GameSettings según el botón pulsado
-        // P1: Izq Abajo | P2: Der Abajo | P3: Izq Arriba | P4: Der Arriba
-        
-        switch (modoID)
-        {
-            case 1: // 1 Jugador vs IA
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.IA, 
-                                GameSettings.ControlType.Desactivado, GameSettings.ControlType.Desactivado);
-                break;
-            case 2: // 1 Jugador vs 1 Jugador
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.Humano, 
-                                GameSettings.ControlType.Desactivado, GameSettings.ControlType.Desactivado);
-                break;
-            case 3: // 1 Jugador 1 IA vs 2 IA
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.IA, 
-                                GameSettings.ControlType.IA, GameSettings.ControlType.IA);
-                break;
-            case 4: // 1 Jugador 1 IA vs 1 Jugador 1 IA
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.Humano, 
-                                GameSettings.ControlType.IA, GameSettings.ControlType.IA);
-                break;
-            case 5: // 2 Jugadores vs IA
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.IA, 
-                                GameSettings.ControlType.Humano, GameSettings.ControlType.IA);
-                break;
-            case 6: // 2 Jugadores vs 1 Jugador 1 IA
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.Humano, 
-                                GameSettings.ControlType.Humano, GameSettings.ControlType.IA);
-                break;
-            case 7: // 2 Jugadores vs 2 Jugadores
-                ConfigurarPartida(GameSettings.ControlType.Humano, GameSettings.ControlType.Humano, 
-                                GameSettings.ControlType.Humano, GameSettings.ControlType.Humano);
-                break;
-        }
-    }
-
-    /// <summary>Asigna quién maneja cada una de las cuatro palas.</summary>
-    private void ConfigurarPartida(GameSettings.ControlType p1, GameSettings.ControlType p2, GameSettings.ControlType p3, GameSettings.ControlType p4)
-    {
-        GameSettings.P1 = p1;
-        GameSettings.P2 = p2;
-        GameSettings.P3 = p3;
-        GameSettings.P4 = p4;
     }
 }

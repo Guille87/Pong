@@ -57,6 +57,7 @@ Assets/
 ├── _Project/        Contenido propio
 │   ├── Art/         Icono del juego
 │   ├── Audio/       Efectos de sonido
+│   ├── Data/        Modos de juego (ScriptableObject)
 │   ├── Fonts/       Fuente del juego
 │   ├── Input/       Acciones de los controles
 │   ├── Materials/   Effects (estela) y Physics (rebote de la pelota)

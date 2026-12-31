@@ -8,6 +8,9 @@ public class PaddleSetup : MonoBehaviour
     [Tooltip("Palas en orden de jugador: 1 y 3 a la izquierda, 2 y 4 a la derecha.")]
     [SerializeField] private GameObject[] palas;
 
+    [Tooltip("Modo que se usa al darle a Play en MainScene sin pasar por el menú.")]
+    [SerializeField] private ModoJuego modoPorDefecto;
+
     private Vector3[] posicionesIniciales;
 
     /// <summary>Guarda las posiciones iniciales y configura cada pala.</summary>
@@ -16,10 +19,8 @@ public class PaddleSetup : MonoBehaviour
         posicionesIniciales = new Vector3[palas.Length];
         for (int i = 0; i < palas.Length; i++) posicionesIniciales[i] = palas[i].transform.position;
 
-        ConfigurarPala(0, GameSettings.P1);
-        ConfigurarPala(1, GameSettings.P2);
-        ConfigurarPala(2, GameSettings.P3);
-        ConfigurarPala(3, GameSettings.P4);
+        if (GameSettings.Modo == null) GameSettings.Modo = modoPorDefecto;
+        for (int i = 0; i < palas.Length; i++) ConfigurarPala(i, GameSettings.Modo.Control(i));
     }
 
     /// <summary>Devuelve las palas a su posición inicial.</summary>
@@ -32,13 +33,13 @@ public class PaddleSetup : MonoBehaviour
     }
 
     /// <summary>Activa en la pala el control que corresponde, o la desactiva.</summary>
-    void ConfigurarPala(int index, GameSettings.ControlType tipo)
+    void ConfigurarPala(int index, TipoControl tipo)
     {
         GameObject pala = palas[index];
         
         switch (tipo)
         {
-            case GameSettings.ControlType.Humano:
+            case TipoControl.Humano:
                 pala.SetActive(true);
                 pala.GetComponent<PalaController>().enabled = true;
                 pala.GetComponent<IAController>().enabled = false;
@@ -46,14 +47,14 @@ public class PaddleSetup : MonoBehaviour
                 pala.GetComponent<PlayerInput>().enabled = true;
                 break;
 
-            case GameSettings.ControlType.IA:
+            case TipoControl.IA:
                 pala.SetActive(true);
                 pala.GetComponent<PalaController>().enabled = false;
                 pala.GetComponent<IAController>().enabled = true;
                 pala.GetComponent<PlayerInput>().enabled = false;
                 break;
 
-            case GameSettings.ControlType.Desactivado:
+            case TipoControl.Desactivado:
                 pala.SetActive(false);
                 break;
         }
