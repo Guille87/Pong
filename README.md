@@ -18,7 +18,7 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la
 - Obstáculos circulares, fijos y móviles.
 - Sacudida de cámara al golpear un obstáculo y al marcar gol.
 - Efectos de sonido.
-- Opciones de pantalla completa o ventana, resolución y volumen.
+- Opciones de pantalla completa, sin bordes o ventana, resolución y volumen.
 - Gana el primer equipo que llega a 10 puntos.
 
 ## Controles

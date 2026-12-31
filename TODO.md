@@ -20,7 +20,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
-- [ ] Opciones, en una compilación: cambiar entre pantalla completa y ventana, cambiar la resolución y comprobar que se conservan al volver a abrir el juego.
+- [ ] Opciones, en una compilación: probar pantalla completa, sin bordes y ventana, cambiar la resolución y comprobar que se conservan al volver a abrir el juego.
 - [ ] Opciones: el volumen afecta a los sonidos de la partida y se conserva al cerrar; se maneja con ratón y teclado.
 - [ ] Cooperativo en teclado: `W`/`S` y `↑`/`↓` mueven cada una su pala.
 - [ ] Con un mando: el botón inferior (`A`) saca, el superior (`Y`) reinicia y Start vuelve al menú.

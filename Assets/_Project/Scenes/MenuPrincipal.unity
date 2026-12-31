@@ -1240,6 +1240,7 @@ GameObject:
   - component: {fileID: 502565922}
   - component: {fileID: 502565921}
   - component: {fileID: 502565923}
+  - component: {fileID: 502565927}
   m_Layer: 5
   m_Name: FilaResolucion
   m_TagString: Untagged
@@ -1272,7 +1273,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_PressedColor: {r: 0.11, g: 0.34, b: 0.63, a: 1}
     m_SelectedColor: {r: 0.15, g: 0.45, b: 0.82, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 0.13, g: 0.14, b: 0.16, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
   m_SpriteState:
@@ -1383,6 +1384,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &502565927
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502565920}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &560470988
 GameObject:
   m_ObjectHideFlags: 0
@@ -3036,6 +3049,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Pong::Pong.PantallaOpciones
   modoPantalla: {fileID: 1770534243}
   resolucion: {fileID: 502565921}
+  filaResolucion: {fileID: 502565927}
   volumen: {fileID: 1139467409}
   porcentaje: {fileID: 714188923}
 --- !u!225 &1079975942

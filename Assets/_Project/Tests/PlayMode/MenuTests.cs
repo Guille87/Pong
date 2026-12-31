@@ -65,6 +65,23 @@ namespace Pong.Tests
             Assert.AreEqual("BotonOpciones", Seleccionado());
         }
 
+        [UnityTest]
+        public IEnumerator SinBordesBloqueaLaResolucion()
+        {
+            Pulsar("BotonOpciones");
+            yield return null;
+
+            var modo = GameObject.Find("FilaModoPantalla").GetComponent<SelectorOpcion>();
+            var resolucion = GameObject.Find("FilaResolucion").GetComponent<SelectorOpcion>();
+
+            while (modo.Indice != 1) modo.Cambiar(1); // Sin bordes
+            Assert.IsFalse(resolucion.IsInteractable());
+            Assert.AreEqual("FilaVolumen", modo.FindSelectableOnDown().transform.GetComponentInParent<Slider>().name);
+
+            modo.Cambiar(1); // Ventana
+            Assert.IsTrue(resolucion.IsInteractable());
+        }
+
         private static void Pulsar(string boton) => GameObject.Find(boton).GetComponent<Button>().onClick.Invoke();
 
         private static string Seleccionado() => EventSystem.current.currentSelectedGameObject.name;

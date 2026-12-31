@@ -61,6 +61,8 @@ namespace Pong
         /// <param name="eventData">Datos del puntero.</param>
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (!IsInteractable()) return;
+
             RectTransform zona = valor.rectTransform;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(zona, eventData.position, eventData.pressEventCamera, out Vector2 punto);
             if (punto.x >= zona.rect.xMin) Cambiar(punto.x < zona.rect.center.x ? -1 : 1);
@@ -68,7 +70,10 @@ namespace Pong
 
         /// <summary>Enter o el botón inferior pasan a la siguiente.</summary>
         /// <param name="eventData">Datos del evento.</param>
-        public void OnSubmit(BaseEventData eventData) => Cambiar(1);
+        public void OnSubmit(BaseEventData eventData)
+        {
+            if (IsInteractable()) Cambiar(1);
+        }
 
         private void Escribir()
         {
