@@ -54,7 +54,7 @@ namespace Pong
                 tmpWinText.text = esModoEquipos ? "JUGADOR 2 Y 4 GANAN" : "JUGADOR 2 GANA";
             }
 
-            tmpRestartText.text = "PRESIONA 'R' O 'Y' PARA VOLVER A JUGAR";
+            tmpRestartText.text = "PRESIONA 'R' PARA VOLVER A JUGAR";
         }
 
         /// <summary>Oculta todos los mensajes.</summary>
