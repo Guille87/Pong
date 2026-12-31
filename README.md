@@ -1,5 +1,11 @@
 # Pong
 
+[![Tests](https://github.com/Guille87/Pong/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Guille87/Pong/actions/workflows/tests.yml)
+[![Versión](https://img.shields.io/github/v/tag/Guille87/Pong?label=versi%C3%B3n&sort=semver)](CHANGELOG.md)
+[![Unity](https://img.shields.io/badge/Unity-6000.7.1f1-000000?logo=unity)](https://unity.com/releases/editor)
+![Plataforma](https://img.shields.io/badge/plataforma-Windows-0078D4)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+
 Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equipo, con palas controladas por la IA y obstáculos en el campo.
 
 **Versión:** 0.6.0 (en desarrollo). El detalle de cada versión está en el [historial de cambios](CHANGELOG.md).
