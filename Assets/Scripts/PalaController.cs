@@ -1,20 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D))] // Cinemático, con Interpolate activado
+/// <summary>Control de una pala por un jugador: traduce la entrada en movimiento.</summary>
+[RequireComponent(typeof(PalaMotor))]
 public class PalaController : MonoBehaviour
 {
-    const float MAX_Y = 4.3f;
-    const float MIN_Y = -4.3f;
-
-    [SerializeField] float speed = 15f;
+    [SerializeField] private float speed = 15f;
 
     private float inputY; // Guardamos el valor actual del eje
-    private Rigidbody2D rb;
+    private PalaMotor motor;
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        motor = GetComponent<PalaMotor>();
     }
 
     // Referencia a la acción de movimiento
@@ -28,8 +26,6 @@ public class PalaController : MonoBehaviour
     {
         if (inputY == 0) return;
 
-        Vector2 posicion = rb.position;
-        posicion.y = Mathf.Clamp(posicion.y + (inputY * speed * Time.fixedDeltaTime), MIN_Y, MAX_Y);
-        rb.MovePosition(posicion);
+        motor.Desplazar(inputY * speed * Time.fixedDeltaTime);
     }
 }

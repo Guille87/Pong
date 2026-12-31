@@ -1,21 +1,20 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+/// <summary>Control de una pala por la IA: decide cuánto moverse para seguir la pelota.</summary>
+[RequireComponent(typeof(PalaMotor))]
 public class IAController : MonoBehaviour
 {
     [SerializeField] private float velocidad = 10f;
     [SerializeField] private float margenError = 0.2f;
 
     private Transform pelota;
-    private const float MAX_Y = 4.3f;
-    private const float MIN_Y = -4.3f;
 
     private bool esEquipoIzquierdo;
-    private Rigidbody2D rb;
+    private PalaMotor motor;
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        motor = GetComponent<PalaMotor>();
     }
 
     void Start()
@@ -71,8 +70,7 @@ public class IAController : MonoBehaviour
 
     private void MoverHacia(float objetivoY)
     {
-        float posicionY = rb.position.y;
-        float diferenciaY = objetivoY - posicionY;
+        float diferenciaY = objetivoY - motor.PosicionY;
         float sobrante = Mathf.Abs(diferenciaY) - margenError;
 
         if (sobrante <= 0f) return;
@@ -80,7 +78,6 @@ public class IAController : MonoBehaviour
         // Avanza solo lo que sobra del margen (con el tope de velocidad): si la pelota
         // sube despacio, la pala la sigue a su ritmo en lugar de moverse a saltos
         float paso = Mathf.Min(sobrante, velocidad * Time.fixedDeltaTime);
-        float nuevaY = Mathf.Clamp(posicionY + Mathf.Sign(diferenciaY) * paso, MIN_Y, MAX_Y);
-        rb.MovePosition(new Vector2(rb.position.x, nuevaY));
+        motor.Desplazar(Mathf.Sign(diferenciaY) * paso);
     }
 }

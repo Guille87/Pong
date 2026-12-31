@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6410317678881218419}
   - component: {fileID: 7362171168055101498}
   - component: {fileID: 8788224918330711367}
+  - component: {fileID: 2608229657869679888}
   m_Layer: 0
   m_Name: Pala_Base
   m_TagString: Pala
@@ -267,3 +268,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &2608229657869679888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6613977070597041603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95ad68e6ba0c404f94f65454976c96c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PalaMotor
+  limiteInferior: -4.3
+  limiteSuperior: 4.3

@@ -8,7 +8,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Arquitectura del código
 
-- [ ] Palas: `PalaController` e `IAController` duplican movimiento y límites. Separar un componente que mueve la pala de dos fuentes de entrada (humano e IA).
 - [ ] Modos de juego: sustituir el `switch` con números de `SeleccionarModo` y la clase estática `GameSettings` por datos por modo (ScriptableObject) con el texto del botón, las palas y los equipos.
 - [ ] `MenuPrincipalManager`: separar cursor, entrada y carga de escena; usar la acción `Submit` de la interfaz en vez de leer teclado y mando a mano (hoy `onClick` se invoca dos veces); proteger las referencias nulas.
 - [ ] `GameManager`: cambiar los dos booleanos por un estado de partida y sacar la lectura de entrada y el marcador a clases propias.
@@ -35,6 +34,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
+- [ ] Palas: jugar con teclado y mando y contra la IA; deben moverse igual que antes.
 - [ ] Con ratón y mando reales: entrar en cada modo desde el menú, volver con `Esc`/Start y salir desde el menú.
 - [ ] Obstáculos móviles: jugar una partida y comprobar que los rebotes se sienten bien.
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.

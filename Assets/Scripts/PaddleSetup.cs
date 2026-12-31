@@ -22,8 +22,7 @@ public class PaddleSetup : MonoBehaviour
     {
         for (int i = 0; i < palas.Length; i++)
         {
-            palas[i].GetComponent<Rigidbody2D>().position = posicionesIniciales[i];
-            palas[i].transform.position = posicionesIniciales[i];
+            palas[i].GetComponent<PalaMotor>().Colocar(posicionesIniciales[i]);
         }
     }
 
