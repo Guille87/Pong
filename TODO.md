@@ -8,7 +8,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Arquitectura del código
 
-- [ ] Tests PlayMode del flujo de la partida (saque, gol, reinicio), que ahora solo se prueba a mano.
 
 ### Escenas e interfaz
 

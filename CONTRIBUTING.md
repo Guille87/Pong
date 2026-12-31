@@ -18,7 +18,7 @@ El código del juego va en el espacio de nombres `Pong` (ensamblado `Pong`) y lo
 
 ## Tests
 
-Están en `Assets/_Project/Tests`. Antes de abrir un PR, lánzalos en **Window > General > Test Runner** (**EditMode** > **Run All**). Un cambio en la puntuación o en los modos de juego debe actualizar sus tests.
+Están en `Assets/_Project/Tests`. Antes de abrir un PR, lánzalos en **Window > General > Test Runner** (**Run All** en las pestañas **EditMode** y **PlayMode**). Un cambio en la puntuación, los modos de juego o el flujo de la partida debe actualizar sus tests.
 
 ## Versiones
 
