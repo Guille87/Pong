@@ -400,6 +400,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Volver",
+                    "type": "Button",
+                    "id": "385b48ba-ea57-4ef1-8c56-3f081ae7598a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -433,6 +443,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Salir",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5bc02d1f-e333-4cc5-b4f4-7c099c405a96",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Volver",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

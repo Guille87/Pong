@@ -3,7 +3,8 @@
     "rootNamespace": "Pong.Tests",
     "references": [
         "Pong",
-        "UnityEngine.TestRunner"
+        "UnityEngine.TestRunner",
+        "UnityEngine.UI"
     ],
     "overrideReferences": true,
     "precompiledReferences": [

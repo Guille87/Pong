@@ -6,33 +6,40 @@ using UnityEngine.UI;
 namespace Pong
 {
     /// <summary>
-    /// Menú principal: sigue la selección, guarda el modo elegido y entra en la partida.
-    /// El cursor, la entrada y la carga de escenas están en CursorMenu, EntradaMenu y Escenas.
+    /// Menú principal: cambia entre sus pantallas, guarda el modo elegido y entra en la partida.
+    /// La entrada propia está en EntradaMenu; la carga de escenas y el cierre, en Escenas.
     /// </summary>
     public class MenuPrincipalManager : MonoBehaviour
     {
-        [Header("Referencias")]
-        [Tooltip("Cursor que señala el botón seleccionado.")]
-        [SerializeField] private CursorMenu cursor;
+        [Header("Pantallas")]
+        [Tooltip("Pantalla con Jugar y Salir.")]
+        [SerializeField] private PantallaMenu principal;
+        [Tooltip("Pantalla con un botón por modo de juego.")]
+        [SerializeField] private PantallaMenu modos;
+
+        [Header("Botones")]
+        [Tooltip("Abre la pantalla de modos.")]
+        [SerializeField] private Button botonJugar;
+        [Tooltip("Cierra el juego.")]
+        [SerializeField] private Button botonSalir;
+        [Tooltip("Vuelve de los modos a la pantalla principal.")]
+        [SerializeField] private Button botonVolver;
+
+        [Header("Entrada")]
         [Tooltip("Entrada del menú que no cubre el EventSystem.")]
         [SerializeField] private EntradaMenu entrada;
-        [Tooltip("Padre de los botones de modo; el primero queda seleccionado al abrir.")]
-        [SerializeField] private RectTransform contenedorBotones;
 
-        [Header("Transición")]
-        [Tooltip("Espera tras el parpadeo antes de cargar la partida, en segundos.")]
-        [Min(0f)]
-        [SerializeField] private float pausaAntesDeEntrar = 0.2f;
-
+        private PantallaMenu actual;
         private GameObject ultimoSeleccionado;
-        private bool seleccionando;
+        private bool entrando;
 
         void OnEnable()
         {
             if (entrada == null) return;
 
             entrada.AlConfirmar += ConfirmarSeleccionado;
-            entrada.AlSalir += Salir;
+            entrada.AlSalir += AtrasOSalir;
+            entrada.AlVolver += Volver;
         }
 
         void OnDisable()
@@ -40,101 +47,96 @@ namespace Pong
             if (entrada == null) return;
 
             entrada.AlConfirmar -= ConfirmarSeleccionado;
-            entrada.AlSalir -= Salir;
+            entrada.AlSalir -= AtrasOSalir;
+            entrada.AlVolver -= Volver;
         }
 
-        /// <summary>Conecta los botones y selecciona el primero cuando el layout está ordenado.</summary>
+        /// <summary>Conecta los botones y abre la pantalla principal.</summary>
         IEnumerator Start()
         {
             Cursor.visible = true; // La partida lo oculta; en el menú se usa el ratón
 
-            if (cursor == null || entrada == null || EventSystem.current == null)
+            if (principal == null || modos == null || entrada == null || EventSystem.current == null)
             {
-                Debug.LogError("Al menú le falta el cursor, la entrada o el EventSystem.", this);
+                Debug.LogError("Al menú le falta una pantalla, la entrada o el EventSystem.", this);
                 enabled = false;
                 yield break;
             }
 
-            if (contenedorBotones == null) contenedorBotones = GetComponent<RectTransform>();
-            cursor.Visible = false;
+            botonJugar.onClick.AddListener(() => Abrir(modos, modos.PrimerBoton));
+            botonVolver.onClick.AddListener(Volver);
+            botonSalir.onClick.AddListener(Escenas.SalirDelJuego);
 
             // Enter, mando y ratón llegan por onClick; Espacio también, a través de Submit
-            foreach (Button boton in contenedorBotones.GetComponentsInChildren<Button>())
+            foreach (BotonModo botonModo in modos.GetComponentsInChildren<BotonModo>(true))
             {
-                GameObject objetivo = boton.gameObject;
-                boton.onClick.AddListener(() => Elegir(objetivo));
+                BotonModo elegido = botonModo;
+                elegido.GetComponent<Button>().onClick.AddListener(() => Elegir(elegido));
             }
 
-            if (contenedorBotones.childCount == 0) yield break;
-
-            ultimoSeleccionado = contenedorBotones.GetChild(0).gameObject;
-            EventSystem.current.SetSelectedGameObject(ultimoSeleccionado);
-
-            // El Layout Group necesita un momento para colocar los botones
-            yield return new WaitForSeconds(0.05f);
-
-            cursor.Senalar(ultimoSeleccionado);
-            cursor.Visible = true;
+            modos.Ocultar();
+            yield return null; // El EventSystem necesita un fotograma antes de seleccionar
+            Abrir(principal, principal.PrimerBoton);
         }
 
+        /// <summary>Recupera la selección si se pierde, por ejemplo al hacer clic fuera.</summary>
         void Update()
         {
-            if (!seleccionando) SeguirSeleccion();
+            if (entrando || actual == null) return;
+
+            GameObject seleccionado = EventSystem.current.currentSelectedGameObject;
+
+            if (seleccionado != null) ultimoSeleccionado = seleccionado;
+            else if (ultimoSeleccionado != null) EventSystem.current.SetSelectedGameObject(ultimoSeleccionado);
         }
 
-        /// <summary>Mueve el cursor al botón seleccionado y recupera la selección si se pierde.</summary>
-        private void SeguirSeleccion()
+        /// <summary>Cambia de pantalla y selecciona un botón de la nueva.</summary>
+        private void Abrir(PantallaMenu pantalla, Button seleccionado)
         {
-            GameObject actual = EventSystem.current.currentSelectedGameObject;
+            if (actual != null) actual.Ocultar();
 
-            if (actual == null)
-            {
-                if (ultimoSeleccionado != null) EventSystem.current.SetSelectedGameObject(ultimoSeleccionado);
-            }
-            else if (actual != ultimoSeleccionado)
-            {
-                ultimoSeleccionado = actual;
-                cursor.Senalar(actual);
-            }
+            actual = pantalla;
+            actual.Mostrar();
+
+            ultimoSeleccionado = seleccionado.gameObject;
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(ultimoSeleccionado);
+        }
+
+        private void Volver()
+        {
+            if (!entrando && actual == modos) Abrir(principal, botonJugar);
+        }
+
+        /// <summary>Esc o Start: vuelve atrás y, en la pantalla principal, cierra el juego.</summary>
+        private void AtrasOSalir()
+        {
+            if (entrando) return;
+
+            if (actual == modos) Volver();
+            else Escenas.SalirDelJuego();
         }
 
         private void ConfirmarSeleccionado()
         {
-            if (seleccionando || ultimoSeleccionado == null) return;
+            if (entrando || ultimoSeleccionado == null) return;
 
             ExecuteEvents.Execute(ultimoSeleccionado, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
         }
 
-        private void Salir()
-        {
-            if (!seleccionando) Application.Quit();
-        }
-
         /// <summary>Guarda el modo del botón, bloquea el menú y entra en la partida.</summary>
-        private void Elegir(GameObject objetivo)
+        private void Elegir(BotonModo botonModo)
         {
-            if (seleccionando) return;
+            if (entrando) return;
 
-            BotonModo botonModo = objetivo.GetComponent<BotonModo>();
-            if (botonModo == null || botonModo.Modo == null)
+            if (botonModo.Modo == null)
             {
-                Debug.LogError($"El botón {objetivo.name} no tiene un modo de juego asignado.", objetivo);
+                Debug.LogError($"El botón {botonModo.name} no tiene un modo de juego asignado.", botonModo);
                 return;
             }
 
             GameSettings.Modo = botonModo.Modo;
-            seleccionando = true;
-            ultimoSeleccionado = objetivo;
-            cursor.Senalar(objetivo);
-            // Bloquea más pulsaciones para que no cambie el modo durante el parpadeo
-            EventSystem.current.enabled = false;
-            StartCoroutine(Entrar());
-        }
-
-        private IEnumerator Entrar()
-        {
-            yield return cursor.Parpadear();
-            yield return new WaitForSeconds(pausaAntesDeEntrar);
+            entrando = true;
             Escenas.CargarPartida();
         }
     }

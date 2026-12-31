@@ -1,9 +1,10 @@
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Pong
 {
     /// <summary>
-    /// Único sitio con los nombres de las escenas y su carga.
+    /// Único sitio con los nombres de las escenas, su carga y el cierre del juego.
     /// </summary>
     public static class Escenas
     {
@@ -15,5 +16,15 @@ namespace Pong
 
         /// <summary>Carga la partida con el modo guardado en GameSettings.</summary>
         public static void CargarPartida() => SceneManager.LoadScene(Partida);
+
+        /// <summary>Cierra el juego. En el editor detiene el modo Play.</summary>
+        public static void SalirDelJuego()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
     }
 }
