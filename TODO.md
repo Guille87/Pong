@@ -24,9 +24,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Organización del proyecto
 
-- [ ] `Assets/`: agrupar el contenido propio en `Assets/_Project/` con `Scripts` por funcionalidad, y mover `DefaultVolumeProfile` y `UniversalRenderPipelineGlobalSettings` a `Settings/` (desde el editor, para conservar los `.meta`).
-- [ ] Quitar lo sobrante: `InputSystem_Actions.inputactions` (plantilla) si nada lo usa, `Settings/Scenes` y los paquetes que no se usan (Visual Scripting, Timeline, Multiplayer Center, Collab).
-- [ ] Añadir `.gitattributes` y `.editorconfig`.
+- [ ] Quitar los paquetes que no se usan (Visual Scripting, Timeline, Multiplayer Center, Collab).
 
 ### Integración continua
 
