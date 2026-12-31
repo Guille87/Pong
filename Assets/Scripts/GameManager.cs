@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private UIManager uiManager;
     [SerializeField] private PelotaController pelota;
+    [SerializeField] private PaddleSetup palas;
 
     [Header("Ajustes")]
     [SerializeField] private int puntosParaGanar = 10;
@@ -31,6 +33,7 @@ public class GameManager : MonoBehaviour
         uiManager.OcultarMensajes();
         uiManager.ToggleStartText(true);
         pelota.gameObject.SetActive(false);
+        palas.Recolocar();
     }
 
     public void SumarPuntoP1() => ProcesarPunto(ref p1Score, 1);
@@ -67,7 +70,8 @@ public class GameManager : MonoBehaviour
 
     public void OnSalir(InputAction.CallbackContext context)
     {
-        if (context.started) Application.Quit();
+        // Desde la partida se vuelve al menú; el juego se cierra desde allí
+        if (context.started) SceneManager.LoadScene("MenuPrincipal");
     }
 
     public void OnLanzar(InputAction.CallbackContext context)

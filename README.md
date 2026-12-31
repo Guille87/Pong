@@ -22,10 +22,11 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equip
 | Jugador 2 (derecha) | `↑` / `↓` | Cruceta arriba / abajo |
 | Jugador 3 (izquierda) | `T` / `G` | Cruceta arriba / abajo |
 | Jugador 4 (derecha) | `O` / `L` | Cruceta arriba / abajo |
-| Elegir modo en el menú | `Enter` o `Espacio` | Botón inferior (A / ✕) |
+| Elegir modo en el menú | `Enter`, `Espacio` o clic | Botón inferior (A / ✕) |
 | Lanzar la pelota | `Espacio` | Botón inferior (A / ✕) |
 | Jugar otra vez al terminar | `R` | Botón superior (Y / △) |
-| Salir del juego | `Esc` | Start |
+| Volver al menú (en partida) | `Esc` | Start |
+| Salir del juego (en el menú) | `Esc` | Start |
 
 ## Cómo ejecutarlo
 

@@ -11,6 +11,16 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Changed
 
 - El juego pasa a Unity 6.7.
+- `Esc` (o Start en el mando) durante la partida vuelve al menú; desde el menú cierra el juego.
+- En pantallas que no son 16:9 se muestran franjas negras para que el campo se vea entero.
+
+### Fixed
+
+- En 16:10 y 4:3 las palas ya no quedan cortadas ni fuera de la pantalla.
+- El modo «2 Jugadores vs 2IA» tiene ahora las dos palas de la IA.
+- Se puede empezar una partida haciendo clic en el menú.
+- Al volver a jugar, las palas empiezan en el centro.
+- Las palas, los obstáculos móviles y la pelota se mueven con más suavidad y precisión.
 
 ## [0.6.0] - 2026-04-23
 

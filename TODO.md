@@ -4,18 +4,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## En proceso / siguiente
 
-
 ## Por hacer
-
-### Errores (prioridad alta)
-
-- [ ] Menú: el botón «2 Jugadores vs 2IA» configura 2 jugadores contra 1 sola IA (modo 5). Hecho cuando las palas en pantalla coinciden con el texto.
-- [ ] `UIManager.cs`: en el modo 5 anuncia «JUGADOR 2 Y 4 GANAN» aunque no existe el jugador 4. Hecho cuando solo nombra a quienes juegan.
-- [ ] `MenuPrincipalManager.cs`: el clic de ratón configura el modo pero no empieza la partida. Hecho cuando el clic entra igual que `Enter`.
-- [ ] Cámara y campo (`MainScene`): en 16:10 las palas exteriores se ven cortadas por la mitad y en 4:3 quedan fuera de pantalla. Hecho cuando el campo se ve entero en 4:3, 16:10, 16:9 y 21:9.
-- [ ] Palas y obstáculos móviles: se mueven por `transform` sin `Rigidbody2D`. Hecho cuando usan cuerpos cinemáticos movidos en `FixedUpdate` y la pelota no los atraviesa.
-- [ ] No se puede volver de la partida al menú. Hecho cuando se puede cambiar de modo sin cerrar el juego.
-- [ ] Al volver a jugar con `R`, las palas se quedan donde terminaron. Hecho cuando vuelven al centro.
 
 ### Arquitectura del código
 
@@ -31,9 +20,8 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 ### Escenas e interfaz
 
 - [ ] `MainScene`: centrar `Win`, `Restart` y `Start` (están desplazados en x) y colocar los dos marcadores en simetría.
-- [ ] Canvas de las dos escenas: escala solo por ancho (`Match = 0`). Revisar y ajustar para que nada se corte en otros formatos.
 - [ ] Textos: unificar «1IA», «2 IA» y «2IA»; cambiar «SPACE» por «ESPACIO»; indicar también los botones del mando.
-- [ ] `Pelota.prefab`: activar `Interpolate`, quitar el `AudioSource` sin uso y dejar la posición a cero.
+- [ ] `Pelota.prefab`: quitar el `AudioSource` sin uso y dejar la posición a cero.
 
 ### Organización del proyecto
 
@@ -47,7 +35,8 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
-- [ ] Icono: comprobar que el ejecutable compilado lo muestra.
+- [ ] Con ratón y mando reales: entrar en cada modo desde el menú, volver con `Esc`/Start y salir desde el menú.
+- [ ] Obstáculos móviles: jugar una partida y comprobar que los rebotes se sienten bien.
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.
 - [ ] Modos con 2 o más humanos con mandos: cada mando mueve solo una pala.
 - [ ] Partida completa contra la IA hasta 10 puntos, reinicio y segunda partida.
