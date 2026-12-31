@@ -17,7 +17,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Integración continua
 
-- [ ] Añadir como secretos del repositorio `UNITY_LICENSE`, `UNITY_EMAIL` y `UNITY_PASSWORD`, y lanzar a mano el flujo «Tests» (pestaña Actions).
 
 ## Pruebas
 
