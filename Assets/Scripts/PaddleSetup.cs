@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>Prepara las cuatro palas según GameSettings y recuerda dónde empezaron.</summary>
 public class PaddleSetup : MonoBehaviour
 {
+    [Header("Palas")]
+    [Tooltip("Palas en orden de jugador: 1 y 3 a la izquierda, 2 y 4 a la derecha.")]
     [SerializeField] private GameObject[] palas;
 
     private Vector3[] posicionesIniciales;
 
+    /// <summary>Guarda las posiciones iniciales y configura cada pala.</summary>
     void Awake()
     {
         posicionesIniciales = new Vector3[palas.Length];
@@ -18,15 +22,16 @@ public class PaddleSetup : MonoBehaviour
         ConfigurarPala(3, GameSettings.P4);
     }
 
+    /// <summary>Devuelve las palas a su posición inicial.</summary>
     public void Recolocar()
     {
         for (int i = 0; i < palas.Length; i++)
         {
-            palas[i].GetComponent<Rigidbody2D>().position = posicionesIniciales[i];
-            palas[i].transform.position = posicionesIniciales[i];
+            palas[i].GetComponent<PalaMotor>().Colocar(posicionesIniciales[i]);
         }
     }
 
+    /// <summary>Activa en la pala el control que corresponde, o la desactiva.</summary>
     void ConfigurarPala(int index, GameSettings.ControlType tipo)
     {
         GameObject pala = palas[index];

@@ -6,23 +6,32 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/// <summary>Menú principal: navegación, cursor, elección del modo y entrada en la partida.</summary>
 public class MenuPrincipalManager : MonoBehaviour
 {
     [Header("Referencias")]
+    [Tooltip("Cuadrado que señala el botón seleccionado. Necesita un componente Image.")]
     [SerializeField] private RectTransform cursor;
+    [Tooltip("Padre de los botones de modo; el primero queda seleccionado al abrir.")]
     [SerializeField] private RectTransform contenedorBotones;
     private Image cursorImage;
 
     [Header("Ajustes de Distancia")]
+    [Tooltip("Separación entre el cursor y la primera letra del botón.")]
     [SerializeField] private float margenAdicional = 20f;
 
     [Header("Efecto Selección")]
+    [Tooltip("Veces que parpadea el cursor antes de cargar la partida.")]
+    [Min(0)]
     [SerializeField] private int parpadeos = 4;
+    [Tooltip("Duración de cada medio parpadeo, en segundos.")]
+    [Min(0f)]
     [SerializeField] private float intervaloParpadeo = 0.1f;
 
     private GameObject ultimoSeleccionado;
     private bool seleccionando = false;
 
+    /// <summary>Conecta los botones y selecciona el primero.</summary>
     void Start()
     {
         Cursor.visible = true; // La partida lo oculta; en el menú se usa el ratón
@@ -55,6 +64,7 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    /// <summary>Coloca y muestra el cursor cuando el Layout Group ya ha ordenado los botones.</summary>
     void InicializarPosicion()
     {
         if (ultimoSeleccionado != null)
@@ -64,6 +74,7 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    /// <summary>Atiende salida, navegación y confirmación mientras no se esté entrando en partida.</summary>
     void Update()
     {
         if (seleccionando) return;
@@ -78,6 +89,7 @@ public class MenuPrincipalManager : MonoBehaviour
         ManejarEntradaConfirmar();
     }
 
+    /// <summary>Mueve el cursor al botón seleccionado y recupera la selección si se pierde.</summary>
     private void ManejarNavegacionUI()
     {
         GameObject seleccionadoActual = EventSystem.current.currentSelectedGameObject;
@@ -93,6 +105,7 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    /// <summary>Indica si se ha pulsado Esc o Start en este fotograma.</summary>
     private bool SalirPresionado()
     {
         bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
@@ -100,6 +113,7 @@ public class MenuPrincipalManager : MonoBehaviour
         return escape || start;
     }
 
+    /// <summary>Pulsa el botón seleccionado con Enter, Espacio o el botón inferior del mando.</summary>
     private void ManejarEntradaConfirmar()
     {
         bool enterPresionado = Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame;
@@ -113,6 +127,7 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    /// <summary>Bloquea el menú y arranca el parpadeo previo a la partida.</summary>
     void ConfirmarSeleccion(GameObject objetivo)
     {
         if (seleccionando) return;
@@ -125,6 +140,7 @@ public class MenuPrincipalManager : MonoBehaviour
         StartCoroutine(EfectoParpadeoYEntrar());
     }
 
+    /// <summary>Hace parpadear el cursor y carga MainScene.</summary>
     IEnumerator EfectoParpadeoYEntrar()
     {
         for (int i = 0; i < parpadeos && cursorImage != null; i++)
@@ -143,6 +159,7 @@ public class MenuPrincipalManager : MonoBehaviour
         SceneManager.LoadScene("MainScene");
     }
 
+    /// <summary>Sitúa el cursor a la izquierda de la primera letra del botón.</summary>
     void ActualizarPosicionCursor(GameObject objetivo)
     {
         if (cursor == null || objetivo == null) return;
@@ -174,6 +191,11 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Guarda en GameSettings el modo de juego (del 1 al 7).
+    /// Lo llama el OnClick de cada botón desde el Inspector.
+    /// </summary>
+    /// <param name="modoID">Número del modo, del 1 al 7.</param>
     public void SeleccionarModo(int modoID)
     {
         // Usamos un switch para configurar GameSettings según el botón pulsado
@@ -212,6 +234,7 @@ public class MenuPrincipalManager : MonoBehaviour
         }
     }
 
+    /// <summary>Asigna quién maneja cada una de las cuatro palas.</summary>
     private void ConfigurarPartida(GameSettings.ControlType p1, GameSettings.ControlType p2, GameSettings.ControlType p3, GameSettings.ControlType p4)
     {
         GameSettings.P1 = p1;

@@ -8,13 +8,19 @@ using UnityEngine;
 [RequireComponent(typeof(Camera))]
 public class EncuadreCamara : MonoBehaviour
 {
+    [Header("Proporción de diseño")]
+    [Tooltip("Parte horizontal de la proporción con la que se diseñó el campo (16 en 16:9).")]
+    [Min(0.1f)]
     [SerializeField] private float anchoDiseno = 16f;
+    [Tooltip("Parte vertical de la proporción con la que se diseñó el campo (9 en 16:9).")]
+    [Min(0.1f)]
     [SerializeField] private float altoDiseno = 9f;
 
     private Camera camara;
     private int anchoPantalla;
     private int altoPantalla;
 
+    /// <summary>Prepara la cámara de las franjas y ajusta el encuadre inicial.</summary>
     void Awake()
     {
         camara = GetComponent<Camera>();
@@ -22,7 +28,10 @@ public class EncuadreCamara : MonoBehaviour
         Ajustar();
     }
 
-    // La cámara principal solo pinta su recuadro: esta otra pinta de negro las franjas
+    /// <summary>
+    /// Crea una cámara por detrás que pinta de negro las franjas, porque la principal
+    /// solo pinta su recuadro.
+    /// </summary>
     private void CrearFondo()
     {
         Camera fondo = new GameObject("CamaraFranjas").AddComponent<Camera>();
@@ -32,11 +41,13 @@ public class EncuadreCamara : MonoBehaviour
         fondo.cullingMask = 0;
     }
 
+    /// <summary>Vuelve a encuadrar si cambia el tamaño de la ventana.</summary>
     void Update()
     {
         if (Screen.width != anchoPantalla || Screen.height != altoPantalla) Ajustar();
     }
 
+    /// <summary>Recorta la cámara para conservar la proporción de diseño.</summary>
     private void Ajustar()
     {
         anchoPantalla = Screen.width;

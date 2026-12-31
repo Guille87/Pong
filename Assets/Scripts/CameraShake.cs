@@ -1,6 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// Sacude la cámara durante un instante como respuesta a golpes y goles.
+/// Va en la Main Camera de MainScene.
+/// </summary>
 public class CameraShake : MonoBehaviour
 {
     private Vector3 posicionOriginal;
@@ -10,12 +14,19 @@ public class CameraShake : MonoBehaviour
         posicionOriginal = transform.localPosition;
     }
 
+    /// <summary>
+    /// Inicia una sacudida y cancela la anterior.
+    /// duracion en segundos; intensidad en unidades del mundo.
+    /// </summary>
+    /// <param name="duracion">Tiempo que dura, en segundos.</param>
+    /// <param name="intensidad">Desplazamiento máximo, en unidades del mundo.</param>
     public void Shake(float duracion, float intensidad)
     {
         StopAllCoroutines();
         StartCoroutine(ProcesoShake(duracion, intensidad));
     }
 
+    /// <summary>Mueve la cámara al azar en cada fotograma hasta agotar la duración.</summary>
     private IEnumerator ProcesoShake(float duracion, float intensidad)
     {
         float tiempoTranscurrido = 0f;

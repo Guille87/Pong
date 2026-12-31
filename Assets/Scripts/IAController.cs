@@ -1,29 +1,35 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+/// <summary>Control de una pala por la IA: decide cuánto moverse para seguir la pelota.</summary>
+[RequireComponent(typeof(PalaMotor))]
 public class IAController : MonoBehaviour
 {
+    [Header("Comportamiento de la IA")]
+    [Tooltip("Velocidad máxima de la pala, en unidades por segundo.")]
+    [Min(0f)]
     [SerializeField] private float velocidad = 10f;
+    [Tooltip("Distancia vertical a la pelota que la IA da por buena. Más alto, más fácil de batir.")]
+    [Min(0f)]
     [SerializeField] private float margenError = 0.2f;
 
     private Transform pelota;
-    private const float MAX_Y = 4.3f;
-    private const float MIN_Y = -4.3f;
 
     private bool esEquipoIzquierdo;
-    private Rigidbody2D rb;
+    private PalaMotor motor;
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        motor = GetComponent<PalaMotor>();
     }
 
+    /// <summary>Deduce el lado de la pala por su posición inicial.</summary>
     void Start()
     {
         // Determinamos el equipo basándonos en su posición inicial en X
         esEquipoIzquierdo = transform.position.x < 0;
     }
 
+    /// <summary>Sigue la pelota si viene por delante; si no, vuelve al centro.</summary>
     void FixedUpdate()
     {
         if (pelota == null)
@@ -55,6 +61,7 @@ public class IAController : MonoBehaviour
         MoverHacia(objetivoY);
     }
 
+    /// <summary>Indica si la pelota está entre la pala y el campo contrario.</summary>
     private bool PelotaEstaDelante()
     {
         if (esEquipoIzquierdo)
@@ -69,10 +76,10 @@ public class IAController : MonoBehaviour
         }
     }
 
+    /// <summary>Acerca la pala a la altura objetivo sin superar la velocidad máxima.</summary>
     private void MoverHacia(float objetivoY)
     {
-        float posicionY = rb.position.y;
-        float diferenciaY = objetivoY - posicionY;
+        float diferenciaY = objetivoY - motor.PosicionY;
         float sobrante = Mathf.Abs(diferenciaY) - margenError;
 
         if (sobrante <= 0f) return;
@@ -80,7 +87,6 @@ public class IAController : MonoBehaviour
         // Avanza solo lo que sobra del margen (con el tope de velocidad): si la pelota
         // sube despacio, la pala la sigue a su ritmo en lugar de moverse a saltos
         float paso = Mathf.Min(sobrante, velocidad * Time.fixedDeltaTime);
-        float nuevaY = Mathf.Clamp(posicionY + Mathf.Sign(diferenciaY) * paso, MIN_Y, MAX_Y);
-        rb.MovePosition(new Vector2(rb.position.x, nuevaY));
+        motor.Desplazar(Mathf.Sign(diferenciaY) * paso);
     }
 }

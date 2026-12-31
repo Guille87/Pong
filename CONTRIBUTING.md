@@ -8,6 +8,12 @@
 4. Comprueba el cambio en el editor de Unity.
 5. Abre el pull request y rellena la plantilla.
 
+## Código
+
+- `/// <summary>` en clases, métodos públicos, propiedades y sistemas importantes; con `<param>` y `<returns>` cuando los haya. No hace falta en cada variable ni en lo evidente.
+- Los campos `[SerializeField]` llevan `[Tooltip]`, `[Header]` para agruparlos y `[Min]` o `[Range]` si hay valores que no tienen sentido.
+- Al cambiar el comportamiento, se actualiza su texto. Al renombrar un campo serializado, `[FormerlySerializedAs]`.
+
 ## Versiones
 
 [Versionado Semántico](https://semver.org/lang/es/). Mientras sea 0.x, una función nueva sube el segundo número (0.7.0) y una corrección el tercero (0.6.1). La versión se cambia en **Edit > Project Settings > Player > Version** y en el [historial de cambios](CHANGELOG.md).
