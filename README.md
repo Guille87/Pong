@@ -6,9 +6,9 @@
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-0078D4)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la CPU o entre ellas, y obstáculos en el campo.
+Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la CPU o entre ellas, con obstáculos en el campo.
 
-**Versión:** 0.6.0 (en desarrollo). El detalle de cada versión está en el [historial de cambios](CHANGELOG.md).
+**Versión:** 0.7.0 (en desarrollo). El detalle de cada versión está en el [historial de cambios](CHANGELOG.md).
 
 ## Características
 
