@@ -1768,7 +1768,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PRESIONA 'R' O 'Y' PARA VOLVER A JUGAR
+  m_text: PRESIONA 'R' PARA VOLVER A JUGAR
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: e27a6c9ad6616e943aa3d03d395d283b, type: 2}
   m_sharedMaterial: {fileID: -6221382144833628577, guid: e27a6c9ad6616e943aa3d03d395d283b, type: 2}
@@ -4291,7 +4291,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PRESIONA 'ESPACIO' O 'A' PARA COMENZAR
+  m_text: PRESIONA 'ESPACIO' PARA COMENZAR
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: e27a6c9ad6616e943aa3d03d395d283b, type: 2}
   m_sharedMaterial: {fileID: -6221382144833628577, guid: e27a6c9ad6616e943aa3d03d395d283b, type: 2}
