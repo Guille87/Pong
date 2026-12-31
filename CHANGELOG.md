@@ -7,6 +7,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Added
 
 - Icono del juego.
+- Pantalla de opciones: pantalla completa, sin bordes o ventana, resolución y volumen.
 
 ### Changed
 

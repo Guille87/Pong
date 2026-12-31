@@ -13,7 +13,7 @@ namespace Pong
     {
         [Header("Selección")]
         [Tooltip("Botón que queda seleccionado al abrir la pantalla por primera vez.")]
-        [SerializeField] private Button primerBoton;
+        [SerializeField] private Selectable primerBoton;
 
         [Header("Transición")]
         [Tooltip("Duración del fundido de entrada, en segundos.")]
@@ -21,7 +21,7 @@ namespace Pong
         [SerializeField] private float duracionFundido = 0.15f;
 
         /// <summary>Botón que queda seleccionado al abrir la pantalla.</summary>
-        public Button PrimerBoton => primerBoton;
+        public Selectable PrimerBoton => primerBoton;
 
         /// <summary>Activa la pantalla y la hace aparecer poco a poco.</summary>
         public void Mostrar()

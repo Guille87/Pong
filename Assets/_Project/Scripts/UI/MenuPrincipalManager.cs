@@ -12,18 +12,24 @@ namespace Pong
     public class MenuPrincipalManager : MonoBehaviour
     {
         [Header("Pantallas")]
-        [Tooltip("Pantalla con Jugar y Salir.")]
+        [Tooltip("Pantalla con Jugar, Opciones y Salir.")]
         [SerializeField] private PantallaMenu principal;
         [Tooltip("Pantalla con un botón por modo de juego.")]
         [SerializeField] private PantallaMenu modos;
+        [Tooltip("Pantalla de opciones.")]
+        [SerializeField] private PantallaMenu opciones;
 
         [Header("Botones")]
         [Tooltip("Abre la pantalla de modos.")]
         [SerializeField] private Button botonJugar;
+        [Tooltip("Abre la pantalla de opciones.")]
+        [SerializeField] private Button botonOpciones;
         [Tooltip("Cierra el juego.")]
         [SerializeField] private Button botonSalir;
         [Tooltip("Vuelve de los modos a la pantalla principal.")]
         [SerializeField] private Button botonVolver;
+        [Tooltip("Vuelve de las opciones a la pantalla principal.")]
+        [SerializeField] private Button botonVolverOpciones;
 
         [Header("Entrada")]
         [Tooltip("Entrada del menú que no cubre el EventSystem.")]
@@ -56,7 +62,7 @@ namespace Pong
         {
             Cursor.visible = true; // La partida lo oculta; en el menú se usa el ratón
 
-            if (principal == null || modos == null || entrada == null || EventSystem.current == null)
+            if (principal == null || modos == null || opciones == null || entrada == null || EventSystem.current == null)
             {
                 Debug.LogError("Al menú le falta una pantalla, la entrada o el EventSystem.", this);
                 enabled = false;
@@ -64,7 +70,9 @@ namespace Pong
             }
 
             botonJugar.onClick.AddListener(() => Abrir(modos, modos.PrimerBoton));
+            botonOpciones.onClick.AddListener(() => Abrir(opciones, opciones.PrimerBoton));
             botonVolver.onClick.AddListener(Volver);
+            botonVolverOpciones.onClick.AddListener(Volver);
             botonSalir.onClick.AddListener(Escenas.SalirDelJuego);
 
             // Enter, mando y ratón llegan por onClick; Espacio también, a través de Submit
@@ -75,6 +83,7 @@ namespace Pong
             }
 
             modos.Ocultar();
+            opciones.Ocultar();
             yield return null; // El EventSystem necesita un fotograma antes de seleccionar
             Abrir(principal, principal.PrimerBoton);
         }
@@ -91,7 +100,7 @@ namespace Pong
         }
 
         /// <summary>Cambia de pantalla y selecciona un botón de la nueva.</summary>
-        private void Abrir(PantallaMenu pantalla, Button seleccionado)
+        private void Abrir(PantallaMenu pantalla, Selectable seleccionado)
         {
             if (actual != null) actual.Ocultar();
 
@@ -105,7 +114,10 @@ namespace Pong
 
         private void Volver()
         {
-            if (!entrando && actual == modos) Abrir(principal, botonJugar);
+            if (entrando || actual == principal) return;
+
+            // Se vuelve al botón con el que se abrió la pantalla
+            Abrir(principal, actual == opciones ? botonOpciones : botonJugar);
         }
 
         /// <summary>Esc o Start: vuelve atrás y, en la pantalla principal, cierra el juego.</summary>
@@ -113,7 +125,7 @@ namespace Pong
         {
             if (entrando) return;
 
-            if (actual == modos) Volver();
+            if (actual != principal) Volver();
             else Escenas.SalirDelJuego();
         }
 
