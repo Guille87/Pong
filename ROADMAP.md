@@ -15,11 +15,14 @@ Ideas y funcionalidades grandes a medio y largo plazo, sin fechas y sin compromi
 
 - Rediseño del menú principal.
 - Menú de pausa.
-- Pantalla de opciones: volumen, pantalla completa, resolución y puntos para ganar.
+- Pantalla de opciones: deslizadores de volumen, resolución, pantalla completa o modo ventana y puntos para ganar.
+- Opciones de accesibilidad para activar o quitar efectos, como la sacudida de cámara.
+- Mensajes que indiquen la tecla o el botón del mando según lo que se esté usando.
 - Elección de controles por jugador.
 
 ### Juego
 
+- Límites del campo visibles: con el fondo y las franjas en negro no se ve bien hasta dónde llega cada pala.
 - Niveles de dificultad de la IA.
 - Música.
 - Variantes de campo con distintos obstáculos.
