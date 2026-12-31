@@ -202,7 +202,7 @@
                 {
                     "name": "positive",
                     "id": "0dc711fa-57ba-4ac4-a16f-e036c9a34599",
-                    "path": "<Keyboard>/t",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -213,7 +213,7 @@
                 {
                     "name": "negative",
                     "id": "36f718dc-7c50-4c61-b9f3-1aabe1f94ade",
-                    "path": "<Keyboard>/g",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

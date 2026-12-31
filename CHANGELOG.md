@@ -15,13 +15,15 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - En pantallas que no son 16:9 se muestran franjas negras para que el campo se vea entero.
 - Los textos de la partida y los marcadores están centrados.
 - El mensaje de saque dice «ESPACIO» en lugar de «SPACE».
-- Los modos del menú escriben «IA» de la misma forma.
+- El menú ofrece tres modos: un jugador contra la CPU, uno contra otro y cooperativo, para dos personas como máximo.
+- La máquina se llama «CPU» en lugar de «IA».
+- En cooperativo, el segundo jugador usa las flechas `↑` / `↓`.
 
 ### Fixed
 
-- Las palas de la IA ya no se mueven a saltos cuando la pelota sube o baja despacio.
+- Las palas de la CPU ya no se mueven a saltos cuando la pelota sube o baja despacio.
 - En 16:10 y 4:3 las palas ya no quedan cortadas ni fuera de la pantalla.
-- El modo «2 Jugadores vs 2IA» tiene ahora las dos palas de la IA.
+- El modo cooperativo tiene ahora las dos palas de la CPU.
 - Se puede empezar una partida haciendo clic en el menú.
 - Al volver a jugar, las palas empiezan en el centro.
 - Las palas, los obstáculos móviles y la pelota se mueven con más suavidad y precisión.

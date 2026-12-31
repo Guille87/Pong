@@ -4,8 +4,8 @@ Ideas y funcionalidades grandes a medio y largo plazo, sin fechas y sin compromi
 
 ## Lo que ya existe
 
-- Menú principal con siete modos de juego.
-- Partidas de 1 contra 1 y 2 contra 2, con humanos e IA.
+- Menú principal con tres modos de juego.
+- Partidas contra la CPU, de uno contra otro y en cooperativo.
 - Controles de teclado y mando.
 - Obstáculos fijos y móviles, sonido, estela y sacudida de cámara.
 
@@ -23,7 +23,10 @@ Ideas y funcionalidades grandes a medio y largo plazo, sin fechas y sin compromi
 ### Juego
 
 - Límites del campo visibles: con el fondo y las franjas en negro no se ve bien hasta dónde llega cada pala.
-- Niveles de dificultad de la IA.
+- CPU más humana: que tarde en reaccionar, calcule mal a veces y no siga la pelota como un robot.
+- Modo con un jugador y un compañero CPU en cada equipo, cuando la CPU sea más humana.
+- Niveles de dificultad de la CPU.
+- Partidas de cuatro personas (quizá con mandos, o en línea).
 - Música.
 - Variantes de campo con distintos obstáculos.
 

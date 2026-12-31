@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Pong
 {
     /// <summary>Quién maneja una pala.</summary>
-    public enum TipoControl { Humano, IA, Desactivado }
+    public enum TipoControl { Humano, CPU, Desactivado }
 
     /// <summary>
     /// Datos de un modo de juego: el texto de su botón y quién maneja cada pala.
@@ -24,7 +24,7 @@ namespace Pong
 
         [Header("Equipo derecho")]
         [Tooltip("Pala exterior derecha.")]
-        [SerializeField] private TipoControl jugador2 = TipoControl.IA;
+        [SerializeField] private TipoControl jugador2 = TipoControl.CPU;
         [Tooltip("Pala interior derecha.")]
         [SerializeField] private TipoControl jugador4 = TipoControl.Desactivado;
 

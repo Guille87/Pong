@@ -2,15 +2,15 @@ using UnityEngine;
 
 namespace Pong
 {
-    /// <summary>Control de una pala por la IA: decide cuánto moverse para seguir la pelota.</summary>
+    /// <summary>Control de una pala por la CPU: decide cuánto moverse para seguir la pelota.</summary>
     [RequireComponent(typeof(PalaMotor))]
-    public class IAController : MonoBehaviour
+    public class CPUController : MonoBehaviour
     {
-        [Header("Comportamiento de la IA")]
+        [Header("Comportamiento de la CPU")]
         [Tooltip("Velocidad máxima de la pala, en unidades por segundo.")]
         [Min(0f)]
         [SerializeField] private float velocidad = 10f;
-        [Tooltip("Distancia vertical a la pelota que la IA da por buena. Más alto, más fácil de batir.")]
+        [Tooltip("Distancia vertical a la pelota que la CPU da por buena. Más alto, más fácil de batir.")]
         [Min(0f)]
         [SerializeField] private float margenError = 0.2f;
 

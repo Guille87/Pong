@@ -6,14 +6,14 @@
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-0078D4)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equipo, con palas controladas por la IA y obstáculos en el campo.
+Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la CPU o entre ellas, y obstáculos en el campo.
 
 **Versión:** 0.6.0 (en desarrollo). El detalle de cada versión está en el [historial de cambios](CHANGELOG.md).
 
 ## Características
 
-- Siete modos de juego desde el menú principal, combinando jugadores humanos e IA en partidas de 1 contra 1 y 2 contra 2.
-- IA que persigue la pelota cuando la tiene delante y vuelve al centro cuando la tiene detrás.
+- Tres modos de juego: un jugador contra la CPU, dos jugadores uno contra otro y dos jugadores en cooperativo contra la CPU.
+- CPU que persigue la pelota cuando la tiene delante y vuelve al centro cuando la tiene detrás.
 - La pelota acelera con cada golpe de pala, hasta una velocidad máxima, y deja estela.
 - Obstáculos circulares, fijos y móviles.
 - Sacudida de cámara al golpear un obstáculo y al marcar gol.
@@ -25,9 +25,8 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equip
 | Acción | Teclado | Mando |
 |---|---|---|
 | Jugador 1 (izquierda) | `W` / `S` | Cruceta arriba / abajo |
-| Jugador 2 (derecha) | `↑` / `↓` | Cruceta arriba / abajo |
-| Jugador 3 (izquierda) | `T` / `G` | Cruceta arriba / abajo |
-| Jugador 4 (derecha) | `O` / `L` | Cruceta arriba / abajo |
+| Jugador 2 (derecha, en versus) | `↑` / `↓` | Cruceta arriba / abajo |
+| Compañero en cooperativo (izquierda) | `↑` / `↓` | Cruceta arriba / abajo |
 | Elegir modo en el menú | `Enter`, `Espacio` o clic | Botón inferior (A / ✕) |
 | Lanzar la pelota | `Espacio` | Botón inferior (A / ✕) |
 | Jugar otra vez al terminar | `R` | Botón superior (Y / △) |

@@ -9,14 +9,10 @@ namespace Pong.Tests
     {
         private const string Carpeta = "Assets/_Project/Data/Modes/";
 
-        // Una letra por jugador, del 1 al 4: H humano, I IA, - desactivado
-        [TestCase("Modo1_1vsIA", "HI--", false)]
-        [TestCase("Modo2_1vs1", "HH--", false)]
-        [TestCase("Modo3_1y1IAvs2IA", "HIII", true)]
-        [TestCase("Modo4_1y1IAvs1y1IA", "HHII", true)]
-        [TestCase("Modo5_2vs2IA", "HIHI", true)]
-        [TestCase("Modo6_2vs1y1IA", "HHHI", true)]
-        [TestCase("Modo7_2vs2", "HHHH", true)]
+        // Una letra por jugador, del 1 al 4: H humano, C CPU, - desactivado
+        [TestCase("Modo1_VsCPU", "HC--", false)]
+        [TestCase("Modo2_Versus", "HH--", false)]
+        [TestCase("Modo3_Cooperativo", "HCHC", true)]
         public void CadaModoConfiguraSusPalas(string asset, string palas, bool porEquipos)
         {
             ModoJuego modo = AssetDatabase.LoadAssetAtPath<ModoJuego>(Carpeta + asset + ".asset");
@@ -46,7 +42,7 @@ namespace Pong.Tests
             switch (control)
             {
                 case TipoControl.Humano: return 'H';
-                case TipoControl.IA: return 'I';
+                case TipoControl.CPU: return 'C';
                 default: return '-';
             }
         }

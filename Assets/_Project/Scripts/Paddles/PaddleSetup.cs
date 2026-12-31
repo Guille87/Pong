@@ -44,15 +44,15 @@ namespace Pong
                 case TipoControl.Humano:
                     pala.SetActive(true);
                     pala.GetComponent<PalaController>().enabled = true;
-                    pala.GetComponent<IAController>().enabled = false;
+                    pala.GetComponent<CPUController>().enabled = false;
                     // Si es humano, el PlayerInput debe estar activo
                     pala.GetComponent<PlayerInput>().enabled = true;
                     break;
 
-                case TipoControl.IA:
+                case TipoControl.CPU:
                     pala.SetActive(true);
                     pala.GetComponent<PalaController>().enabled = false;
-                    pala.GetComponent<IAController>().enabled = true;
+                    pala.GetComponent<CPUController>().enabled = true;
                     pala.GetComponent<PlayerInput>().enabled = false;
                     break;
 
