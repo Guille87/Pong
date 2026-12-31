@@ -20,6 +20,16 @@ namespace Pong
         [Tooltip("Grupo de la fila de resolución, para atenuarla y bloquearla sin bordes.")]
         [SerializeField] private CanvasGroup filaResolucion;
 
+        [Header("Partida")]
+        [Tooltip("Puntos que hay que marcar para ganar.")]
+        [SerializeField] private SelectorOpcion puntos;
+
+        [Header("Accesibilidad")]
+        [Tooltip("Activa o quita la sacudida de cámara.")]
+        [SerializeField] private SelectorOpcion sacudida;
+        [Tooltip("Activa o quita la estela de la pelota.")]
+        [SerializeField] private SelectorOpcion estela;
+
         [Header("Sonido")]
         [Tooltip("Deslizador de volumen; cada paso es un 10 %.")]
         [SerializeField] private Slider volumen;
@@ -33,6 +43,7 @@ namespace Pong
         };
 
         private static readonly string[] NombresModos = { "Pantalla completa", "Sin bordes", "Ventana" };
+        private static readonly string[] NoSi = { "No", "Sí" }; // El índice 1 es activado
 
         private List<Vector2Int> todos;    // Los del monitor
         private List<Vector2Int> visibles; // Los que se ofrecen en el modo elegido
@@ -49,6 +60,9 @@ namespace Pong
             modoPantalla.AlCambiar += _ => AplicarPantalla(Monitor);
             resolucion.AlCambiar += indice => AplicarPantalla(visibles[indice]);
             volumen.onValueChanged.AddListener(CambiarVolumen);
+            puntos.AlCambiar += indice => Ajustes.PuntosParaGanar = Ajustes.PuntosPosibles[indice];
+            sacudida.AlCambiar += indice => Ajustes.Sacudida = indice == 1;
+            estela.AlCambiar += indice => Ajustes.Estela = indice == 1;
         }
 
         /// <summary>
@@ -71,6 +85,12 @@ namespace Pong
 
             volumen.SetValueWithoutNotify(Mathf.Round(Ajustes.Volumen * PasosVolumen));
             EscribirPorcentaje();
+
+            int elegido = System.Array.IndexOf(Ajustes.PuntosPosibles, Ajustes.PuntosParaGanar);
+            if (elegido < 0) elegido = System.Array.IndexOf(Ajustes.PuntosPosibles, Ajustes.PuntosPorDefecto);
+            puntos.Preparar(Ajustes.PuntosPosibles.Select(p => p.ToString()).ToArray(), elegido);
+            sacudida.Preparar(NoSi, Ajustes.Sacudida ? 1 : 0);
+            estela.Preparar(NoSi, Ajustes.Estela ? 1 : 0);
         }
 
         /// <summary>Guarda en disco al salir de la pantalla.</summary>

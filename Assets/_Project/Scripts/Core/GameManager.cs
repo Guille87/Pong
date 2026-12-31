@@ -21,11 +21,6 @@ namespace Pong
         [Tooltip("Acciones de saque, reinicio y salida.")]
         [SerializeField] private EntradaPartida entrada;
 
-        [Header("Ajustes")]
-        [Tooltip("Puntos que necesita un lado para ganar la partida.")]
-        [Min(1)]
-        [SerializeField] private int puntosParaGanar = 10;
-
         private Marcador marcador;
 
         /// <summary>Momento actual de la partida.</summary>
@@ -39,7 +34,7 @@ namespace Pong
 
         void Awake()
         {
-            marcador = new Marcador(puntosParaGanar);
+            marcador = new Marcador(Ajustes.PuntosParaGanar);
         }
 
         void OnEnable()

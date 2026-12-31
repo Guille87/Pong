@@ -82,6 +82,30 @@ namespace Pong.Tests
             Assert.IsTrue(resolucion.IsInteractable());
         }
 
+        [UnityTest]
+        public IEnumerator LasOpcionesDePartidaYAccesibilidadSeGuardan()
+        {
+            // Para no cambiar las preferencias de quien lanza el test
+            int puntos = Ajustes.PuntosParaGanar;
+            bool sacudida = Ajustes.Sacudida, estela = Ajustes.Estela;
+
+            Pulsar("BotonOpciones");
+            yield return null;
+            GameObject.Find("FilaPuntos").GetComponent<SelectorOpcion>().Cambiar(1);
+            GameObject.Find("FilaSacudida").GetComponent<SelectorOpcion>().Cambiar(1);
+            GameObject.Find("FilaEstela").GetComponent<SelectorOpcion>().Cambiar(1);
+
+            int puntosNuevos = Ajustes.PuntosParaGanar;
+            bool sacudidaNueva = Ajustes.Sacudida, estelaNueva = Ajustes.Estela;
+            Ajustes.PuntosParaGanar = puntos;
+            Ajustes.Sacudida = sacudida;
+            Ajustes.Estela = estela;
+
+            Assert.AreNotEqual(puntos, puntosNuevos);
+            Assert.AreNotEqual(sacudida, sacudidaNueva);
+            Assert.AreNotEqual(estela, estelaNueva);
+        }
+
         private static void Pulsar(string boton) => GameObject.Find(boton).GetComponent<Button>().onClick.Invoke();
 
         private static string Seleccionado() => EventSystem.current.currentSelectedGameObject.name;

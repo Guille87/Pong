@@ -19,7 +19,8 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la
 - Sacudida de cámara al golpear un obstáculo y al marcar gol.
 - Efectos de sonido.
 - Opciones de pantalla completa, sin bordes o ventana, resolución y volumen.
-- Gana el primer equipo que llega a 10 puntos.
+- Gana el primer equipo que llega a 3, 5, 10, 15 o 21 puntos, a elegir en Opciones (10 de partida).
+- La sacudida de cámara y la estela se pueden desactivar en Opciones.
 
 ## Controles
 
