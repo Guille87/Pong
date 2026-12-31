@@ -38,7 +38,7 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equip
    ```
 
 3. En Unity Hub, pulsa **Add** y elige la carpeta del proyecto.
-4. Abre `Assets/Scenes/MenuPrincipal.unity` y pulsa **Play**.
+4. Abre `Assets/_Project/Scenes/MenuPrincipal.unity` y pulsa **Play**.
 
 Para compilarlo: **File > Build Profiles**, elige la plataforma y pulsa **Build**. Las dos escenas ya están en la lista, con el menú en primer lugar.
 
@@ -54,14 +54,17 @@ Para compilarlo: **File > Build Profiles**, elige la plataforma y pulsa **Build*
 
 ```
 Assets/
-├── Art/          Icono del juego
-├── Fonts/        Fuente del juego
-├── Materials/    Material de la estela y material físico de la pelota
-├── Prefabs/      Palas, pelota, obstáculos y línea central
-├── Scenes/       MenuPrincipal y MainScene
-├── Scripts/      Código del juego
-├── Settings/     Ajustes de URP
-└── Sounds/       Efectos de sonido
+├── _Project/        Contenido propio
+│   ├── Art/         Icono del juego
+│   ├── Audio/       Efectos de sonido
+│   ├── Fonts/       Fuente del juego
+│   ├── Input/       Acciones de los controles
+│   ├── Materials/   Effects (estela) y Physics (rebote de la pelota)
+│   ├── Prefabs/     Paddles, Ball y Field (obstáculos y línea central)
+│   ├── Scenes/      MenuPrincipal y MainScene
+│   └── Scripts/     Core, Paddles, Ball, Field, Camera y UI
+├── Settings/        Ajustes de URP
+└── TextMesh Pro/    Recursos del paquete
 Packages/         Dependencias de Unity
 ProjectSettings/  Ajustes del proyecto
 ```
