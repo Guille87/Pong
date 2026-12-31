@@ -71,15 +71,16 @@ public class IAController : MonoBehaviour
 
     private void MoverHacia(float objetivoY)
     {
-        float diferenciaY = objetivoY - transform.position.y;
+        float posicionY = rb.position.y;
+        float diferenciaY = objetivoY - posicionY;
+        float sobrante = Mathf.Abs(diferenciaY) - margenError;
 
-        if (Mathf.Abs(diferenciaY) > margenError)
-        {
-            float direccion = diferenciaY > 0 ? 1 : -1;
-            float nuevaY = transform.position.y + (direccion * velocidad * Time.fixedDeltaTime);
-            
-            nuevaY = Mathf.Clamp(nuevaY, MIN_Y, MAX_Y);
-            rb.MovePosition(new Vector2(rb.position.x, nuevaY));
-        }
+        if (sobrante <= 0f) return;
+
+        // Avanza solo lo que sobra del margen (con el tope de velocidad): si la pelota
+        // sube despacio, la pala la sigue a su ritmo en lugar de moverse a saltos
+        float paso = Mathf.Min(sobrante, velocidad * Time.fixedDeltaTime);
+        float nuevaY = Mathf.Clamp(posicionY + Mathf.Sign(diferenciaY) * paso, MIN_Y, MAX_Y);
+        rb.MovePosition(new Vector2(rb.position.x, nuevaY));
     }
 }

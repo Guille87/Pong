@@ -16,6 +16,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Fixed
 
+- Las palas de la IA ya no se mueven a saltos cuando la pelota sube o baja despacio.
 - En 16:10 y 4:3 las palas ya no quedan cortadas ni fuera de la pantalla.
 - El modo «2 Jugadores vs 2IA» tiene ahora las dos palas de la IA.
 - Se puede empezar una partida haciendo clic en el menú.
