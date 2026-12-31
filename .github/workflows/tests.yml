@@ -38,7 +38,6 @@ jobs:
         with:
           testMode: ${{ matrix.testMode }}
           containerRegistryImageVersion: '4'
-          coverageEnabled: false
           checkName: Resultados ${{ matrix.testMode }}
           githubToken: ${{ secrets.GITHUB_TOKEN }}
 
