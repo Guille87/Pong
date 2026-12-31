@@ -550,11 +550,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3004518834580067070, guid: 2d66a3979b6395e4fb2550fcb7b6aba0, type: 3}
       propertyPath: m_ActionEvents.Array.data[1].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PalaController, Assembly-CSharp
+      value: Pong.PalaController, Pong
       objectReference: {fileID: 0}
     - target: {fileID: 3004518834580067070, guid: 2d66a3979b6395e4fb2550fcb7b6aba0, type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PalaController, Assembly-CSharp
+      value: Pong.PalaController, Pong
       objectReference: {fileID: 0}
     - target: {fileID: 3004518834580067070, guid: 2d66a3979b6395e4fb2550fcb7b6aba0, type: 3}
       propertyPath: m_ActionEvents.Array.data[1].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1366,7 +1366,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c138c8154f063e146b72c3d737496ec5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  m_EditorClassIdentifier: Pong::Pong.CameraShake
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1378,7 +1378,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ef62a6cda3d1184aafe98c3ad56a07b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EncuadreCamara
+  m_EditorClassIdentifier: Pong::Pong.EncuadreCamara
   anchoDiseno: 16
   altoDiseno: 9
 --- !u!1 &548718198
@@ -2757,12 +2757,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d554d927ee3107f4ca3403361643d698, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Porteria
+  m_EditorClassIdentifier: Pong::Pong.Porteria
   alMarcarGol:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2035747924}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Pong.GameManager, Pong
         m_MethodName: SumarPuntoP1
         m_Mode: 1
         m_Arguments:
@@ -3061,11 +3061,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6962523094766696411, guid: ee542b8d00d1a5b45a601861538b12fc, type: 3}
       propertyPath: m_ActionEvents.Array.data[1].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PalaController, Assembly-CSharp
+      value: Pong.PalaController, Pong
       objectReference: {fileID: 0}
     - target: {fileID: 6962523094766696411, guid: ee542b8d00d1a5b45a601861538b12fc, type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PalaController, Assembly-CSharp
+      value: Pong.PalaController, Pong
       objectReference: {fileID: 0}
     - target: {fileID: 6962523094766696411, guid: ee542b8d00d1a5b45a601861538b12fc, type: 3}
       propertyPath: m_ActionEvents.Array.data[1].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -3238,7 +3238,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b86d2b4f1f12d04dbaddbaadd965f43, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaddleSetup
+  m_EditorClassIdentifier: Pong::Pong.PaddleSetup
   palas:
   - {fileID: 35045154}
   - {fileID: 206150907}
@@ -3670,12 +3670,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d554d927ee3107f4ca3403361643d698, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Porteria
+  m_EditorClassIdentifier: Pong::Pong.Porteria
   alMarcarGol:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2035747924}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Pong.GameManager, Pong
         m_MethodName: SumarPuntoP2
         m_Mode: 1
         m_Arguments:
@@ -4122,7 +4122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3004518834580067070, guid: 2d66a3979b6395e4fb2550fcb7b6aba0, type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PalaController, Assembly-CSharp
+      value: Pong.PalaController, Pong
       objectReference: {fileID: 0}
     - target: {fileID: 3004518834580067070, guid: 2d66a3979b6395e4fb2550fcb7b6aba0, type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -4468,7 +4468,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2035747928}
-        m_TargetAssemblyTypeName: EntradaPartida, Assembly-CSharp
+        m_TargetAssemblyTypeName: Pong.EntradaPartida, Pong
         m_MethodName: OnLanzar
         m_Mode: 0
         m_Arguments:
@@ -4484,7 +4484,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2035747928}
-        m_TargetAssemblyTypeName: EntradaPartida, Assembly-CSharp
+        m_TargetAssemblyTypeName: Pong.EntradaPartida, Pong
         m_MethodName: OnReiniciar
         m_Mode: 0
         m_Arguments:
@@ -4500,7 +4500,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2035747928}
-        m_TargetAssemblyTypeName: EntradaPartida, Assembly-CSharp
+        m_TargetAssemblyTypeName: Pong.EntradaPartida, Pong
         m_MethodName: OnSalir
         m_Mode: 0
         m_Arguments:
@@ -4529,7 +4529,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2dd23fa60847a340bf1c0e3a560e971, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  m_EditorClassIdentifier: Pong::Pong.UIManager
   tmpScoreP1: {fileID: 1486590127}
   tmpScoreP2: {fileID: 1896954866}
   tmpWinText: {fileID: 1832725661}
@@ -4546,7 +4546,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86ae61261511b8045b0a1502ce89f3cf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntradaPartida
+  m_EditorClassIdentifier: Pong::Pong.EntradaPartida
 --- !u!1001 &2048433506
 PrefabInstance:
   m_ObjectHideFlags: 0

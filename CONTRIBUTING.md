@@ -14,6 +14,12 @@
 - Los campos `[SerializeField]` llevan `[Tooltip]`, `[Header]` para agruparlos y `[Min]` o `[Range]` si hay valores que no tienen sentido.
 - Al cambiar el comportamiento, se actualiza su texto. Al renombrar un campo serializado, `[FormerlySerializedAs]`.
 
+El código del juego va en el espacio de nombres `Pong` (ensamblado `Pong`) y los tests en `Pong.Tests`.
+
+## Tests
+
+Están en `Assets/_Project/Tests`. Antes de abrir un PR, lánzalos en **Window > General > Test Runner** (**EditMode** > **Run All**). Un cambio en la puntuación o en los modos de juego debe actualizar sus tests.
+
 ## Versiones
 
 [Versionado Semántico](https://semver.org/lang/es/). Mientras sea 0.x, una función nueva sube el segundo número (0.7.0) y una corrección el tercero (0.6.1). La versión se cambia en **Edit > Project Settings > Player > Version** y en el [historial de cambios](CHANGELOG.md).

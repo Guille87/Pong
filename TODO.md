@@ -11,7 +11,7 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 - [ ] `PelotaController`: sacar sonido y sacudida a quien escuche eventos de la pelota; dejar una sola detección de gol (hoy está en `Porteria` y en la pelota).
 - [ ] Constantes repetidas y números sueltos (límites, ángulos, sacudida, volúmenes): llevarlos a campos serializados o a un ScriptableObject de ajustes.
 - [ ] `CameraShake`: sacudir alrededor de la posición original, no de (0, 0).
-- [ ] Espacios de nombres, `.asmdef` y primeros tests (puntuación, fin de partida, modos).
+- [ ] Tests PlayMode del flujo de la partida (saque, gol, reinicio), que ahora solo se prueba a mano.
 
 ### Escenas e interfaz
 

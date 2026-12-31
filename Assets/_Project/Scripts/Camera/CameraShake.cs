@@ -1,48 +1,51 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Sacude la cámara durante un instante como respuesta a golpes y goles.
-/// Va en la Main Camera de MainScene.
-/// </summary>
-public class CameraShake : MonoBehaviour
+namespace Pong
 {
-    private Vector3 posicionOriginal;
-
-    void Awake()
-    {
-        posicionOriginal = transform.localPosition;
-    }
-
     /// <summary>
-    /// Inicia una sacudida y cancela la anterior.
-    /// duracion en segundos; intensidad en unidades del mundo.
+    /// Sacude la cámara durante un instante como respuesta a golpes y goles.
+    /// Va en la Main Camera de MainScene.
     /// </summary>
-    /// <param name="duracion">Tiempo que dura, en segundos.</param>
-    /// <param name="intensidad">Desplazamiento máximo, en unidades del mundo.</param>
-    public void Shake(float duracion, float intensidad)
+    public class CameraShake : MonoBehaviour
     {
-        StopAllCoroutines();
-        StartCoroutine(ProcesoShake(duracion, intensidad));
-    }
+        private Vector3 posicionOriginal;
 
-    /// <summary>Mueve la cámara al azar en cada fotograma hasta agotar la duración.</summary>
-    private IEnumerator ProcesoShake(float duracion, float intensidad)
-    {
-        float tiempoTranscurrido = 0f;
-
-        while (tiempoTranscurrido < duracion)
+        void Awake()
         {
-            // Generamos un desplazamiento aleatorio
-            float x = Random.Range(-1f, 1f) * intensidad;
-            float y = Random.Range(-1f, 1f) * intensidad;
-
-            transform.localPosition = new Vector3(x, y, posicionOriginal.z);
-
-            tiempoTranscurrido += Time.deltaTime;
-            yield return null; // Espera al siguiente frame
+            posicionOriginal = transform.localPosition;
         }
 
-        transform.localPosition = posicionOriginal;
+        /// <summary>
+        /// Inicia una sacudida y cancela la anterior.
+        /// duracion en segundos; intensidad en unidades del mundo.
+        /// </summary>
+        /// <param name="duracion">Tiempo que dura, en segundos.</param>
+        /// <param name="intensidad">Desplazamiento máximo, en unidades del mundo.</param>
+        public void Shake(float duracion, float intensidad)
+        {
+            StopAllCoroutines();
+            StartCoroutine(ProcesoShake(duracion, intensidad));
+        }
+
+        /// <summary>Mueve la cámara al azar en cada fotograma hasta agotar la duración.</summary>
+        private IEnumerator ProcesoShake(float duracion, float intensidad)
+        {
+            float tiempoTranscurrido = 0f;
+
+            while (tiempoTranscurrido < duracion)
+            {
+                // Generamos un desplazamiento aleatorio
+                float x = Random.Range(-1f, 1f) * intensidad;
+                float y = Random.Range(-1f, 1f) * intensidad;
+
+                transform.localPosition = new Vector3(x, y, posicionOriginal.z);
+
+                tiempoTranscurrido += Time.deltaTime;
+                yield return null; // Espera al siguiente frame
+            }
+
+            transform.localPosition = posicionOriginal;
+        }
     }
 }
