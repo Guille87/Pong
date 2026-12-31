@@ -26,12 +26,16 @@ namespace Pong
             rb = GetComponent<Rigidbody2D>();
         }
 
+        /// <summary>Ajusta una altura a lo que la pala puede alcanzar.</summary>
+        /// <param name="altura">Altura deseada.</param>
+        public float Limitar(float altura) => Mathf.Clamp(altura, limiteInferior, limiteSuperior);
+
         /// <summary>Avanza la distancia indicada (con signo). Llamar desde FixedUpdate.</summary>
         /// <param name="distancia">Unidades a recorrer: positivo sube, negativo baja.</param>
         public void Desplazar(float distancia)
         {
             Vector2 posicion = rb.position;
-            posicion.y = Mathf.Clamp(posicion.y + distancia, limiteInferior, limiteSuperior);
+            posicion.y = Limitar(posicion.y + distancia);
             rb.MovePosition(posicion);
         }
 

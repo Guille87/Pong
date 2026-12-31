@@ -4,8 +4,8 @@ namespace Pong
 {
     /// <summary>
     /// Control de una pala por la CPU. Para que se parezca a una persona, tarda un poco en
-    /// reaccionar, calcula con cierto error dónde llegará la pelota y vuelve al centro
-    /// cuando la pelota se aleja.
+    /// reaccionar, acelera y frena, va primero a una zona aproximada y la afina según se
+    /// acerca la pelota, se equivoca a veces y vuelve al centro cuando la pelota se aleja.
     /// </summary>
     [RequireComponent(typeof(PalaMotor))]
     public class CPUController : MonoBehaviour
@@ -17,6 +17,9 @@ namespace Pong
         [Tooltip("Velocidad máxima de la pala, en unidades por segundo.")]
         [Min(0f)]
         [SerializeField] private float velocidad = 10f;
+        [Tooltip("Cuánto gana o pierde de velocidad por segundo. Más bajo, movimientos más suaves y lentos.")]
+        [Min(1f)]
+        [SerializeField] private float aceleracion = 60f;
         [Tooltip("Distancia vertical al objetivo que la CPU da por buena. Más alto, más fácil de batir.")]
         [Min(0f)]
         [SerializeField] private float margenError = 0.2f;
@@ -25,12 +28,15 @@ namespace Pong
         [Tooltip("Segundos que tarda en reaccionar cuando la pelota cambia de trayectoria.")]
         [Range(0f, 1f)]
         [SerializeField] private float tiempoReaccion = 0.18f;
-        [Tooltip("Error máximo al calcular dónde llegará la pelota, en unidades. La pala mide 1.")]
+        [Tooltip("Error máximo que queda cuando llega la pelota, en unidades. La pala mide 1.")]
         [Min(0f)]
         [SerializeField] private float errorMaximo = 0.6f;
         [Tooltip("Distancia horizontal a partir de la cual el error es el máximo; más cerca, falla menos.")]
         [Min(0.1f)]
         [SerializeField] private float distanciaErrorMaximo = 12f;
+        [Tooltip("Desviación añadida al principio, que se va corrigiendo según se acerca la pelota.")]
+        [Min(0f)]
+        [SerializeField] private float errorInicial = 1.2f;
 
         [Header("Campo")]
         [Tooltip("Altura máxima que alcanza el centro de la pelota, para calcular los rebotes.")]
@@ -42,7 +48,10 @@ namespace Pong
 
         private float objetivo;
         private float alturaPrevista;
-        private float desvio;
+        private float desvio;        // Error que se mantiene hasta el final
+        private float desvioInicial; // Error que se va corrigiendo
+        private float distanciaAlGolpe;
+        private float velocidadActual;
         private float espera;
         private int sentido; // Hacia dónde iba la pelota: -1, 0 (quieta) o 1
 
@@ -50,6 +59,8 @@ namespace Pong
         {
             motor = GetComponent<PalaMotor>();
         }
+
+        void OnEnable() => velocidadActual = 0f;
 
         void FixedUpdate()
         {
@@ -81,8 +92,10 @@ namespace Pong
                 espera = tiempoReaccion;
                 if (golpeNuevo)
                 {
-                    float lejania = Mathf.Clamp01(Mathf.Abs(x - pelota.position.x) / distanciaErrorMaximo);
+                    distanciaAlGolpe = Mathf.Abs(x - pelota.position.x);
+                    float lejania = Mathf.Clamp01(distanciaAlGolpe / distanciaErrorMaximo);
                     desvio = Random.Range(-errorMaximo, errorMaximo) * lejania;
+                    desvioInicial = Random.Range(-errorInicial, errorInicial) * lejania;
                 }
             }
 
@@ -91,21 +104,44 @@ namespace Pong
 
             // Mientras no ha reaccionado sigue yendo a donde iba
             if (espera > 0f) espera -= Time.fixedDeltaTime;
-            else objetivo = seAcerca ? prevista + desvio : 0f;
+            else if (seAcerca)
+            {
+                float queda = Mathf.Clamp01(Mathf.Abs(x - pelota.position.x) / Mathf.Max(0.1f, distanciaAlGolpe));
+                objetivo = prevista + desvio + desvioInicial * queda;
+            }
+            else objetivo = 0f;
         }
 
-        /// <summary>Acerca la pala a la altura objetivo sin superar la velocidad máxima.</summary>
+        /// <summary>Acerca la pala a la altura objetivo, acelerando y frenando.</summary>
         private void MoverHacia(float objetivoY)
         {
-            float diferenciaY = objetivoY - motor.PosicionY;
-            float sobrante = Mathf.Abs(diferenciaY) - margenError;
+            float diferencia = motor.Limitar(objetivoY) - motor.PosicionY;
+            velocidadActual = SiguienteVelocidad(velocidadActual, diferencia, margenError,
+                                                 velocidad, aceleracion, Time.fixedDeltaTime);
+            motor.Desplazar(velocidadActual * Time.fixedDeltaTime);
+        }
 
-            if (sobrante <= 0f) return;
+        /// <summary>
+        /// Velocidad para el siguiente paso: cambia como mucho lo que permite la aceleración
+        /// y baja al acercarse, para no pasarse del objetivo.
+        /// </summary>
+        /// <param name="actual">Velocidad actual, con signo.</param>
+        /// <param name="diferencia">Distancia al objetivo, con signo.</param>
+        /// <param name="margen">Distancia al objetivo que se da por buena.</param>
+        /// <param name="maxima">Tope de velocidad.</param>
+        /// <param name="aceleracion">Cambio máximo de velocidad por segundo.</param>
+        /// <param name="paso">Duración del paso en segundos.</param>
+        public static float SiguienteVelocidad(float actual, float diferencia, float margen,
+                                               float maxima, float aceleracion, float paso)
+        {
+            float distancia = Mathf.Max(0f, Mathf.Abs(diferencia) - margen);
+            // La que permite frenar a tiempo, sin recorrer en un paso más de lo que falta:
+            // así sigue una pelota lenta a su ritmo y no a saltos
+            float cambio = aceleracion * paso;
+            float frenando = Mathf.Sqrt(cambio * cambio + 2f * aceleracion * distancia) - cambio;
+            float deseada = Mathf.Min(maxima, frenando, distancia / paso);
 
-            // Avanza solo lo que sobra del margen (con el tope de velocidad): si la pelota
-            // sube despacio, la pala la sigue a su ritmo en lugar de moverse a saltos
-            float paso = Mathf.Min(sobrante, velocidad * Time.fixedDeltaTime);
-            motor.Desplazar(Mathf.Sign(diferenciaY) * paso);
+            return Mathf.MoveTowards(actual, Mathf.Sign(diferencia) * deseada, cambio);
         }
     }
 }
