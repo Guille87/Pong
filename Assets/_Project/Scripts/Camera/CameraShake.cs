@@ -39,7 +39,8 @@ namespace Pong
                 float x = Random.Range(-1f, 1f) * intensidad;
                 float y = Random.Range(-1f, 1f) * intensidad;
 
-                transform.localPosition = new Vector3(x, y, posicionOriginal.z);
+                // Se desplaza respecto a donde está la cámara, no respecto al origen
+                transform.localPosition = posicionOriginal + new Vector3(x, y, 0f);
 
                 tiempoTranscurrido += Time.deltaTime;
                 yield return null; // Espera al siguiente frame
