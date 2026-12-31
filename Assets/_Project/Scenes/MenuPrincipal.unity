@@ -2194,6 +2194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1609800691}
   - component: {fileID: 1609800692}
+  - component: {fileID: 1609800693}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -2228,11 +2229,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d5a4185971e71d41a5fbdfa49efb1b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPrincipalManager
-  cursor: {fileID: 1974616889}
+  cursor: {fileID: 1974616892}
+  entrada: {fileID: 1609800693}
   contenedorBotones: {fileID: 468772595}
-  margenAdicional: 50
-  parpadeos: 4
-  intervaloParpadeo: 0.1
+  pausaAntesDeEntrar: 0.2
+--- !u!114 &1609800693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1609800690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2861501bb7042af4ba3886e16addad5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntradaMenu
+  confirmar: {fileID: 1874539125812633492, guid: 9f0f9d4a76310c94b925d6f13eaac9cb, type: 3}
+  salir: {fileID: 5877452250474639884, guid: 9f0f9d4a76310c94b925d6f13eaac9cb, type: 3}
 --- !u!1 &1809805986
 GameObject:
   m_ObjectHideFlags: 0
@@ -2381,6 +2395,7 @@ GameObject:
   - component: {fileID: 1974616889}
   - component: {fileID: 1974616891}
   - component: {fileID: 1974616890}
+  - component: {fileID: 1974616892}
   m_Layer: 5
   m_Name: Cursor
   m_TagString: Untagged
@@ -2446,6 +2461,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1974616888}
   m_CullTransparentMesh: 1
+--- !u!114 &1974616892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974616888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7da6e80a25c17b4bbf6c1e9bb3ef7b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursorMenu
+  margenAdicional: 50
+  parpadeos: 4
+  intervaloParpadeo: 0.1
 --- !u!1 &2021231342
 GameObject:
   m_ObjectHideFlags: 0

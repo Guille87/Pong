@@ -1,133 +1,115 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>Menú principal: navegación, cursor, elección del modo y entrada en la partida.</summary>
+/// <summary>
+/// Menú principal: sigue la selección, guarda el modo elegido y entra en la partida.
+/// El cursor, la entrada y la carga de escenas están en CursorMenu, EntradaMenu y Escenas.
+/// </summary>
 public class MenuPrincipalManager : MonoBehaviour
 {
     [Header("Referencias")]
-    [Tooltip("Cuadrado que señala el botón seleccionado. Necesita un componente Image.")]
-    [SerializeField] private RectTransform cursor;
+    [Tooltip("Cursor que señala el botón seleccionado.")]
+    [SerializeField] private CursorMenu cursor;
+    [Tooltip("Entrada del menú que no cubre el EventSystem.")]
+    [SerializeField] private EntradaMenu entrada;
     [Tooltip("Padre de los botones de modo; el primero queda seleccionado al abrir.")]
     [SerializeField] private RectTransform contenedorBotones;
-    private Image cursorImage;
 
-    [Header("Ajustes de Distancia")]
-    [Tooltip("Separación entre el cursor y la primera letra del botón.")]
-    [SerializeField] private float margenAdicional = 20f;
-
-    [Header("Efecto Selección")]
-    [Tooltip("Veces que parpadea el cursor antes de cargar la partida.")]
-    [Min(0)]
-    [SerializeField] private int parpadeos = 4;
-    [Tooltip("Duración de cada medio parpadeo, en segundos.")]
+    [Header("Transición")]
+    [Tooltip("Espera tras el parpadeo antes de cargar la partida, en segundos.")]
     [Min(0f)]
-    [SerializeField] private float intervaloParpadeo = 0.1f;
+    [SerializeField] private float pausaAntesDeEntrar = 0.2f;
 
     private GameObject ultimoSeleccionado;
-    private bool seleccionando = false;
+    private bool seleccionando;
 
-    /// <summary>Conecta los botones y selecciona el primero.</summary>
-    void Start()
+    void OnEnable()
+    {
+        if (entrada == null) return;
+
+        entrada.AlConfirmar += ConfirmarSeleccionado;
+        entrada.AlSalir += Salir;
+    }
+
+    void OnDisable()
+    {
+        if (entrada == null) return;
+
+        entrada.AlConfirmar -= ConfirmarSeleccionado;
+        entrada.AlSalir -= Salir;
+    }
+
+    /// <summary>Conecta los botones y selecciona el primero cuando el layout está ordenado.</summary>
+    IEnumerator Start()
     {
         Cursor.visible = true; // La partida lo oculta; en el menú se usa el ratón
 
-        if (cursor != null) 
+        if (cursor == null || entrada == null || EventSystem.current == null)
         {
-            cursorImage = cursor.GetComponent<Image>();
-            cursorImage.enabled = false;
+            Debug.LogError("Al menú le falta el cursor, la entrada o el EventSystem.", this);
+            enabled = false;
+            yield break;
         }
 
         if (contenedorBotones == null) contenedorBotones = GetComponent<RectTransform>();
+        cursor.Visible = false;
 
-        EventSystem.current.SetSelectedGameObject(null);
-
-        // Ratón, teclado y mando entran en la partida por el mismo camino: onClick
+        // Enter, mando y ratón llegan por onClick; Espacio también, a través de Submit
         foreach (Button boton in contenedorBotones.GetComponentsInChildren<Button>())
         {
             GameObject objetivo = boton.gameObject;
-            boton.onClick.AddListener(() => ConfirmarSeleccion(objetivo));
+            boton.onClick.AddListener(() => Elegir(objetivo));
         }
 
-        if (contenedorBotones.childCount > 0)
-        {
-            GameObject primerBoton = contenedorBotones.GetChild(0).gameObject;
-            EventSystem.current.SetSelectedGameObject(primerBoton);
-            ultimoSeleccionado = primerBoton;
-            // Un pequeño delay para dejar que el Layout Group organice los elementos antes de posicionar el cursor
-            Invoke(nameof(InicializarPosicion), 0.05f);
-        }
+        if (contenedorBotones.childCount == 0) yield break;
+
+        ultimoSeleccionado = contenedorBotones.GetChild(0).gameObject;
+        EventSystem.current.SetSelectedGameObject(ultimoSeleccionado);
+
+        // El Layout Group necesita un momento para colocar los botones
+        yield return new WaitForSeconds(0.05f);
+
+        cursor.Senalar(ultimoSeleccionado);
+        cursor.Visible = true;
     }
 
-    /// <summary>Coloca y muestra el cursor cuando el Layout Group ya ha ordenado los botones.</summary>
-    void InicializarPosicion()
-    {
-        if (ultimoSeleccionado != null)
-        {
-            ActualizarPosicionCursor(ultimoSeleccionado);
-            if (cursorImage != null) cursorImage.enabled = true;
-        }
-    }
-
-    /// <summary>Atiende salida, navegación y confirmación mientras no se esté entrando en partida.</summary>
     void Update()
     {
-        if (seleccionando) return;
-
-        if (SalirPresionado())
-        {
-            Application.Quit();
-            return;
-        }
-
-        ManejarNavegacionUI();
-        ManejarEntradaConfirmar();
+        if (!seleccionando) SeguirSeleccion();
     }
 
     /// <summary>Mueve el cursor al botón seleccionado y recupera la selección si se pierde.</summary>
-    private void ManejarNavegacionUI()
+    private void SeguirSeleccion()
     {
-        GameObject seleccionadoActual = EventSystem.current.currentSelectedGameObject;
+        GameObject actual = EventSystem.current.currentSelectedGameObject;
 
-        if (seleccionadoActual == null)
+        if (actual == null)
         {
             if (ultimoSeleccionado != null) EventSystem.current.SetSelectedGameObject(ultimoSeleccionado);
         }
-        else if (seleccionadoActual != ultimoSeleccionado)
+        else if (actual != ultimoSeleccionado)
         {
-            ultimoSeleccionado = seleccionadoActual;
-            ActualizarPosicionCursor(ultimoSeleccionado);
+            ultimoSeleccionado = actual;
+            cursor.Senalar(actual);
         }
     }
 
-    /// <summary>Indica si se ha pulsado Esc o Start en este fotograma.</summary>
-    private bool SalirPresionado()
+    private void ConfirmarSeleccionado()
     {
-        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-        bool start = Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame;
-        return escape || start;
+        if (seleccionando || ultimoSeleccionado == null) return;
+
+        ExecuteEvents.Execute(ultimoSeleccionado, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
     }
 
-    /// <summary>Pulsa el botón seleccionado con Enter, Espacio o el botón inferior del mando.</summary>
-    private void ManejarEntradaConfirmar()
+    private void Salir()
     {
-        bool enterPresionado = Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame;
-        bool espacioPresionado = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
-        bool botonSurMando = Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame;
-
-        if (ultimoSeleccionado != null && (enterPresionado || espacioPresionado || botonSurMando))
-        {
-            Button btn = ultimoSeleccionado.GetComponent<Button>();
-            if (btn != null) btn.onClick.Invoke();
-        }
+        if (!seleccionando) Application.Quit();
     }
 
-    /// <summary>Bloquea el menú y arranca el parpadeo previo a la partida.</summary>
-    void ConfirmarSeleccion(GameObject objetivo)
+    /// <summary>Guarda el modo del botón, bloquea el menú y entra en la partida.</summary>
+    private void Elegir(GameObject objetivo)
     {
         if (seleccionando) return;
 
@@ -141,60 +123,16 @@ public class MenuPrincipalManager : MonoBehaviour
         GameSettings.Modo = botonModo.Modo;
         seleccionando = true;
         ultimoSeleccionado = objetivo;
-        ActualizarPosicionCursor(objetivo);
+        cursor.Senalar(objetivo);
         // Bloquea más pulsaciones para que no cambie el modo durante el parpadeo
         EventSystem.current.enabled = false;
-        StartCoroutine(EfectoParpadeoYEntrar());
+        StartCoroutine(Entrar());
     }
 
-    /// <summary>Hace parpadear el cursor y carga MainScene.</summary>
-    IEnumerator EfectoParpadeoYEntrar()
+    private IEnumerator Entrar()
     {
-        for (int i = 0; i < parpadeos && cursorImage != null; i++)
-        {
-            cursorImage.enabled = false;
-            yield return new WaitForSeconds(intervaloParpadeo);
-            cursorImage.enabled = true;
-            yield return new WaitForSeconds(intervaloParpadeo);
-        }
-
-        // Esperar un instante extra tras el parpadeo
-        yield return new WaitForSeconds(0.2f);
-
-        // Aquí guardaremos más adelante la configuración según el botón pulsado
-        // Por ahora, solo cargamos la escena
-        SceneManager.LoadScene("MainScene");
-    }
-
-    /// <summary>Sitúa el cursor a la izquierda de la primera letra del botón.</summary>
-    void ActualizarPosicionCursor(GameObject objetivo)
-    {
-        if (cursor == null || objetivo == null) return;
-
-        TextMeshProUGUI textoBoton = objetivo.GetComponentInChildren<TextMeshProUGUI>();
-
-        if (textoBoton != null)
-        {
-            // 1. Forzamos la actualización de la malla para tener datos reales
-            textoBoton.ForceMeshUpdate();
-
-            // 2. Obtenemos la información de los caracteres
-            TMP_TextInfo textInfo = textoBoton.textInfo;
-
-            // 3. Si hay texto, buscamos el origen del primer carácter
-            if (textInfo.characterCount > 0)
-            {
-                // Buscamos la posición horizontal de la primera letra en el espacio local del texto
-                float xPrimeraLetraLocal = textInfo.characterInfo[0].origin;
-
-                // Convertimos esa posición local a posición de mundo (World Space)
-                // Esto nos da el punto EXACTO donde empieza la primera letra en la pantalla
-                Vector3 posicionInicioTextoMundo = textoBoton.transform.TransformPoint(new Vector3(xPrimeraLetraLocal, 0, 0));
-
-                // 4. Aplicamos la posición al cursor
-                // Usamos la X del inicio del texto menos el margen, y la Y del botón para que esté centrado verticalmente
-                cursor.position = new Vector3(posicionInicioTextoMundo.x - margenAdicional, objetivo.transform.position.y, objetivo.transform.position.z);
-            }
-        }
+        yield return cursor.Parpadear();
+        yield return new WaitForSeconds(pausaAntesDeEntrar);
+        Escenas.CargarPartida();
     }
 }

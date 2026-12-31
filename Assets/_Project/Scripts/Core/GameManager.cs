@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 /// <summary>Dirige la partida: saque, puntuación, victoria, reinicio y vuelta al menú.</summary>
 public class GameManager : MonoBehaviour
@@ -87,7 +86,7 @@ public class GameManager : MonoBehaviour
     public void OnSalir(InputAction.CallbackContext context)
     {
         // Desde la partida se vuelve al menú; el juego se cierra desde allí
-        if (context.started) SceneManager.LoadScene("MenuPrincipal");
+        if (context.started) Escenas.CargarMenu();
     }
 
     /// <summary>Entrada de saque: inicia la partida hacia un lado al azar.</summary>
