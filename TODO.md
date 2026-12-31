@@ -8,7 +8,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Arquitectura del código
 
-- [ ] `PelotaController`: sacar sonido y sacudida a quien escuche eventos de la pelota; dejar una sola detección de gol (hoy está en `Porteria` y en la pelota).
 - [ ] Constantes repetidas y números sueltos (límites, ángulos, sacudida, volúmenes): llevarlos a campos serializados o a un ScriptableObject de ajustes.
 - [ ] `CameraShake`: sacudir alrededor de la posición original, no de (0, 0).
 - [ ] Tests PlayMode del flujo de la partida (saque, gol, reinicio), que ahora solo se prueba a mano.
@@ -17,7 +16,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 - [ ] `MainScene`: centrar `Win`, `Restart` y `Start` (están desplazados en x) y colocar los dos marcadores en simetría.
 - [ ] Textos: unificar «1IA», «2 IA» y «2IA»; cambiar «SPACE» por «ESPACIO»; indicar también los botones del mando.
-- [ ] `Pelota.prefab`: quitar el `AudioSource` sin uso y dejar la posición a cero.
 
 ### Organización del proyecto
 

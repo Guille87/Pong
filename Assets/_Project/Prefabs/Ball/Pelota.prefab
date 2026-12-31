@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 6690868049651646177}
   - component: {fileID: 8927360246286920635}
   - component: {fileID: 5538298206576724908}
-  - component: {fileID: 8564692041397876379}
   - component: {fileID: 1991410587154520895}
+  - component: {fileID: 3620712858428823777}
   m_Layer: 0
   m_Name: Pelota
   m_TagString: Pelota
@@ -172,110 +172,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aefe6e3de4b181a408c94361a6c6ca29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxPaddle: {fileID: 8300000, guid: 9653452385f634942806e836e545cf7d, type: 3}
-  sfxWall: {fileID: 8300000, guid: 6e21cc304f618b04ebbebc65746005ef, type: 3}
-  sfxFail: {fileID: 8300000, guid: 7076faf3204e0e24aa522e7c237f685e, type: 3}
   fuerzaInicial: 10
   multiplicadorVelocidad: 1.02
   velocidadMaxima: 25
   delayLanzamiento: 1
---- !u!82 &8564692041397876379
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7207482958991378562}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 9653452385f634942806e836e545cf7d, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!96 &1991410587154520895
 TrailRenderer:
   serializedVersion: 4
@@ -395,3 +295,24 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &3620712858428823777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207482958991378562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc941f0fb634654ba64bac62080239b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pong::Pong.PelotaEfectos
+  sfxPaddle: {fileID: 8300000, guid: 9653452385f634942806e836e545cf7d, type: 3}
+  sfxWall: {fileID: 8300000, guid: 6e21cc304f618b04ebbebc65746005ef, type: 3}
+  sfxFail: {fileID: 8300000, guid: 7076faf3204e0e24aa522e7c237f685e, type: 3}
+  volumenRebote: 0.2
+  volumenGol: 0.3
+  duracionObstaculo: 0.12
+  intensidadObstaculo: 0.07
+  duracionGol: 0.2
+  intensidadGol: 0.2

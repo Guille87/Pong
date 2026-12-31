@@ -1,19 +1,19 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Pong
 {
-    /// <summary>Saque, rebotes y velocidad de la pelota, con su sonido y sacudida.</summary>
+    /// <summary>Contra qué ha chocado la pelota.</summary>
+    public enum TipoGolpe { Pala, Obstaculo, Pared, Porteria }
+
+    /// <summary>
+    /// Saque, rebotes y velocidad de la pelota. Avisa de cada golpe; el sonido y la sacudida
+    /// están en PelotaEfectos.
+    /// </summary>
     public class PelotaController : MonoBehaviour
     {
-        [Header("Audio")]
-        [Tooltip("Sonido al golpear una pala.")]
-        [SerializeField] private AudioClip sfxPaddle;
-        [Tooltip("Sonido al rebotar en paredes y obstáculos.")]
-        [SerializeField] private AudioClip sfxWall;
-        [Tooltip("Sonido al entrar en una portería.")]
-        [SerializeField] private AudioClip sfxFail;
-
         [Header("Física")]
         [Tooltip("Rapidez de la pelota al sacar, en unidades por segundo.")]
         [Min(0f)]
@@ -30,21 +30,18 @@ namespace Pong
 
         Rigidbody2D rb;
         private Coroutine corrutinaLanzamiento;
-        private CameraShake camShake;
         // Los cuerpos cinemáticos en movimiento alteran el rebote; la rapidez la fija el juego
         private float rapidez;
 
         private const float MIN_ANG = 25f;
         private const float MAX_ANG = 40f;
 
+        /// <summary>La pelota ha chocado o ha entrado en una portería.</summary>
+        public event Action<TipoGolpe> AlGolpear;
+
         void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
-
-            if (Camera.main != null)
-            {
-                camShake = Camera.main.GetComponent<CameraShake>();
-            }
         }
 
         /// <summary>Aparece quieta en el centro.</summary>
@@ -83,27 +80,28 @@ namespace Pong
             corrutinaLanzamiento = null;
         }
 
-        /// <summary>Reacciona a cada rebote según lo golpeado.</summary>
+        /// <summary>Avisa de que ha entrado en una portería. Lo llama Porteria, que detecta el gol.</summary>
+        public void EntrarEnPorteria() => AlGolpear?.Invoke(TipoGolpe.Porteria);
+
+        /// <summary>Ajusta la velocidad según lo golpeado y avisa del golpe.</summary>
         private void OnCollisionEnter2D(Collision2D collision)
         {
             if (collision.gameObject.CompareTag("Pala")) // Tag genérico para todas las palas
             {
-                AudioManager.Instance.PlaySound(sfxPaddle, 0.2f);
                 IncrementarVelocidad();
                 CorregirAnguloVertical();
+                AlGolpear?.Invoke(TipoGolpe.Pala);
             }
             else if (collision.gameObject.CompareTag("Circulos"))
             {
-                AudioManager.Instance.PlaySound(sfxWall, 0.2f);
                 MantenerRapidez();
                 CorregirAnguloVertical();
-                // Sacudida
-                if (camShake != null) camShake.Shake(0.12f, 0.07f);
+                AlGolpear?.Invoke(TipoGolpe.Obstaculo);
             }
             else
             {
-                AudioManager.Instance.PlaySound(sfxWall, 0.2f);
                 MantenerRapidez();
+                AlGolpear?.Invoke(TipoGolpe.Pared);
             }
         }
 
@@ -153,17 +151,6 @@ namespace Pong
         private void MantenerRapidez()
         {
             rb.linearVelocity = rb.linearVelocity.normalized * rapidez;
-        }
-
-        /// <summary>Sonido y sacudida al marcar gol.</summary>
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.CompareTag("Porteria"))
-            {
-                AudioManager.Instance.PlaySound(sfxFail, 0.3f);
-                // Sacudida fuerte al marcar gol
-                if (camShake != null) camShake.Shake(0.2f, 0.2f);
-            }
         }
     }
 }
