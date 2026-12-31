@@ -29,7 +29,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ## Pruebas
 
-- [ ] Partida: sacar, llegar a 10, reiniciar y volver al menú con teclado y con mando.
 - [ ] Con ratón y mando reales: entrar en cada modo desde el menú, volver con `Esc`/Start y salir desde el menú.
 - [ ] Obstáculos móviles: jugar una partida y comprobar que los rebotes se sienten bien.
 - [ ] Modos con 2 o más humanos en un teclado: cada par (`W`/`S`, `↑`/`↓`, `T`/`G`, `O`/`L`) mueve su pala.
