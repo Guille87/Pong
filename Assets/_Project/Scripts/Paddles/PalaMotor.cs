@@ -4,7 +4,7 @@ namespace Pong
 {
     /// <summary>
     /// Mueve la pala en vertical dentro de los límites del campo. No decide hacia dónde:
-    /// eso lo hacen PalaController (jugador) e IAController (IA).
+    /// eso lo hacen PalaController (jugador) e CPUController (la máquina).
     /// Va en Pala_Base junto a un Rigidbody2D cinemático con Interpolate.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
