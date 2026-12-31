@@ -52,6 +52,13 @@ Para lanzar los tests: **Window > General > Test Runner**, pestañas **EditMode*
 
 ## Tecnologías
 
+![Unity](https://img.shields.io/badge/Unity-6000.7.1f1-000000?style=for-the-badge&logo=unity&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![URP 2D](https://img.shields.io/badge/URP_2D-17.7.0-222C37?style=for-the-badge&logo=unity&logoColor=white)
+![Input System](https://img.shields.io/badge/Input_System-6.7.0-222C37?style=for-the-badge&logo=unity&logoColor=white)
+![TextMesh Pro](https://img.shields.io/badge/TextMesh_Pro-222C37?style=for-the-badge&logo=unity&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
 - Unity 6000.7.1f1
 - Universal Render Pipeline 2D (17.7.0)
 - Input System (6.7.0)
