@@ -8,7 +8,6 @@ Solo lo abierto. Cuando una tarea se termina y se prueba, se borra de aquí.
 
 ### Arquitectura del código
 
-- [ ] Modos de juego: sustituir el `switch` con números de `SeleccionarModo` y la clase estática `GameSettings` por datos por modo (ScriptableObject) con el texto del botón, las palas y los equipos.
 - [ ] `MenuPrincipalManager`: separar cursor, entrada y carga de escena; usar la acción `Submit` de la interfaz en vez de leer teclado y mando a mano (hoy `onClick` se invoca dos veces); proteger las referencias nulas.
 - [ ] `GameManager`: cambiar los dos booleanos por un estado de partida y sacar la lectura de entrada y el marcador a clases propias.
 - [ ] `PelotaController`: sacar sonido y sacudida a quien escuche eventos de la pelota; dejar una sola detección de gol (hoy está en `Porteria` y en la pelota).

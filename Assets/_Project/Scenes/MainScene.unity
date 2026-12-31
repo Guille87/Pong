@@ -3244,6 +3244,7 @@ MonoBehaviour:
   - {fileID: 206150907}
   - {fileID: 1377377046}
   - {fileID: 1992163164}
+  modoPorDefecto: {fileID: 11400000, guid: 90843e4007d748a48b355550daae4c63, type: 2}
 --- !u!1 &1486590125
 GameObject:
   m_ObjectHideFlags: 0
