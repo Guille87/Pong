@@ -31,6 +31,12 @@ namespace Pong
         /// <summary>Momento actual de la partida.</summary>
         public EstadoPartida Estado { get; private set; }
 
+        /// <summary>Puntos del lado izquierdo.</summary>
+        public int PuntosIzquierdo => marcador.Izquierdo;
+
+        /// <summary>Puntos del lado derecho.</summary>
+        public int PuntosDerecho => marcador.Derecho;
+
         void Awake()
         {
             marcador = new Marcador(puntosParaGanar);
@@ -74,8 +80,8 @@ namespace Pong
             palas.Recolocar();
         }
 
-        /// <summary>Primer saque, hacia un lado al azar.</summary>
-        private void Sacar()
+        /// <summary>Primer saque, hacia un lado al azar. Solo vale mientras se espera el saque.</summary>
+        public void Sacar()
         {
             if (Estado != EstadoPartida.EsperandoSaque) return;
 
@@ -105,7 +111,8 @@ namespace Pong
             uiManager.MostrarMensajeVictoria(ganador);
         }
 
-        private void Reiniciar()
+        /// <summary>Prepara otra partida. Solo vale con la anterior terminada.</summary>
+        public void Reiniciar()
         {
             if (Estado == EstadoPartida.Terminada) PrepararSaque();
         }
