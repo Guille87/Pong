@@ -1,20 +1,31 @@
 using UnityEngine;
 
+/// <summary>
+/// Obstáculo que sube y baja entre dos alturas.
+/// Necesita un Rigidbody2D cinemático con Interpolate.
+/// </summary>
 [RequireComponent(typeof(Rigidbody2D))] // Cinemático, con Interpolate activado
 public class MovimientoVertical : MonoBehaviour
 {
-    [SerializeField] private float velocidad = 2f; // Velocidad del movimiento
-    [SerializeField] private float rangoSuperior = 3f; // Límite superior
-    [SerializeField] private float rangoInferior = -3f; // Límite inferior
-    [SerializeField] private int direccion = 1; // Dirección del movimiento (1 = arriba, -1 = abajo)
+    [Header("Movimiento")]
+    [Tooltip("Velocidad del obstáculo, en unidades por segundo.")]
+    [SerializeField] private float velocidad = 2f;
+    [Tooltip("Altura a partir de la cual empieza a bajar.")]
+    [SerializeField] private float rangoSuperior = 3f;
+    [Tooltip("Altura a partir de la cual empieza a subir.")]
+    [SerializeField] private float rangoInferior = -3f;
+    [Tooltip("Sentido inicial: 1 sube, -1 baja.")]
+    [SerializeField] private int direccion = 1;
 
     private Rigidbody2D rb;
 
+    /// <summary>Obtiene el cuerpo físico del obstáculo.</summary>
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
+    /// <summary>Avanza y cambia de sentido al llegar a un límite.</summary>
     void FixedUpdate()
     {
         // Actualiza la posición del objeto

@@ -4,7 +4,10 @@ using UnityEngine;
 [RequireComponent(typeof(PalaMotor))]
 public class IAController : MonoBehaviour
 {
+    [Header("Comportamiento de la IA")]
+    [Tooltip("Velocidad máxima de la pala, en unidades por segundo.")]
     [SerializeField] private float velocidad = 10f;
+    [Tooltip("Distancia vertical a la pelota que la IA da por buena. Más alto, más fácil de batir.")]
     [SerializeField] private float margenError = 0.2f;
 
     private Transform pelota;
@@ -12,17 +15,20 @@ public class IAController : MonoBehaviour
     private bool esEquipoIzquierdo;
     private PalaMotor motor;
 
+    /// <summary>Obtiene el motor que mueve la pala.</summary>
     void Awake()
     {
         motor = GetComponent<PalaMotor>();
     }
 
+    /// <summary>Deduce el lado de la pala por su posición inicial.</summary>
     void Start()
     {
         // Determinamos el equipo basándonos en su posición inicial en X
         esEquipoIzquierdo = transform.position.x < 0;
     }
 
+    /// <summary>Sigue la pelota si viene por delante; si no, vuelve al centro.</summary>
     void FixedUpdate()
     {
         if (pelota == null)
@@ -54,6 +60,7 @@ public class IAController : MonoBehaviour
         MoverHacia(objetivoY);
     }
 
+    /// <summary>Indica si la pelota está entre la pala y el campo contrario.</summary>
     private bool PelotaEstaDelante()
     {
         if (esEquipoIzquierdo)
@@ -68,6 +75,7 @@ public class IAController : MonoBehaviour
         }
     }
 
+    /// <summary>Acerca la pala a la altura objetivo sin superar la velocidad máxima.</summary>
     private void MoverHacia(float objetivoY)
     {
         float diferenciaY = objetivoY - motor.PosicionY;

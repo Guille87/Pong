@@ -1,17 +1,25 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>Saque, rebotes y velocidad de la pelota, con su sonido y sacudida.</summary>
 public class PelotaController : MonoBehaviour
 {
     [Header("Audio")]
+    [Tooltip("Sonido al golpear una pala.")]
     [SerializeField] private AudioClip sfxPaddle;
+    [Tooltip("Sonido al rebotar en paredes y obstáculos.")]
     [SerializeField] private AudioClip sfxWall;
+    [Tooltip("Sonido al entrar en una portería.")]
     [SerializeField] private AudioClip sfxFail;
 
     [Header("Física")]
+    [Tooltip("Rapidez de la pelota al sacar, en unidades por segundo.")]
     [SerializeField] private float fuerzaInicial = 10f;
+    [Tooltip("Factor por el que se multiplica la rapidez en cada golpe de pala.")]
     [SerializeField] private float multiplicadorVelocidad = 1.05f;
-    [SerializeField] private float velocidadMaxima = 25f; // Límite para evitar errores de física
+    [Tooltip("Tope de rapidez, para evitar errores de física.")]
+    [SerializeField] private float velocidadMaxima = 25f;
+    [Tooltip("Espera antes del saque, en segundos.")]
     [SerializeField] private float delayLanzamiento = 1f;
 
     Rigidbody2D rb;
@@ -23,6 +31,7 @@ public class PelotaController : MonoBehaviour
     private const float MIN_ANG = 25f;
     private const float MAX_ANG = 40f;
 
+    /// <summary>Obtiene el cuerpo físico y la sacudida de la cámara.</summary>
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -33,6 +42,7 @@ public class PelotaController : MonoBehaviour
         }
     }
 
+    /// <summary>Aparece quieta en el centro.</summary>
     void OnEnable()
     {
         rb.linearVelocity = Vector2.zero;
@@ -40,6 +50,7 @@ public class PelotaController : MonoBehaviour
         transform.position = Vector2.zero;
     }
 
+    /// <summary>Saca desde el centro hacia un lado: 1 derecha, -1 izquierda.</summary>
     public void LanzarDesdeCentro(int direccionX)
     {
         // Si ya había una corrutina en marcha, la cancelamos para evitar duplicar velocidad
@@ -51,6 +62,7 @@ public class PelotaController : MonoBehaviour
         corrutinaLanzamiento = StartCoroutine(LanzarPelota(direccionX));
     }
 
+    /// <summary>Espera y lanza con un ángulo al azar.</summary>
     private IEnumerator LanzarPelota(int direccionX)
     {
         yield return new WaitForSeconds(delayLanzamiento);
@@ -65,6 +77,7 @@ public class PelotaController : MonoBehaviour
         corrutinaLanzamiento = null;
     }
 
+    /// <summary>Reacciona a cada rebote según lo golpeado.</summary>
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Pala")) // Tag genérico para todas las palas
@@ -88,6 +101,7 @@ public class PelotaController : MonoBehaviour
         }
     }
 
+    /// <summary>Evita trayectorias casi verticales u horizontales sin cambiar la rapidez.</summary>
     private void CorregirAnguloVertical()
     {
         Vector2 vel = rb.linearVelocity;
@@ -122,17 +136,20 @@ public class PelotaController : MonoBehaviour
         }
     }
 
+    /// <summary>Acelera la pelota sin pasar del tope.</summary>
     private void IncrementarVelocidad()
     {
         rapidez = Mathf.Min(rapidez * multiplicadorVelocidad, velocidadMaxima);
         MantenerRapidez();
     }
 
+    /// <summary>Restaura la rapidez fijada tras un rebote.</summary>
     private void MantenerRapidez()
     {
         rb.linearVelocity = rb.linearVelocity.normalized * rapidez;
     }
 
+    /// <summary>Sonido y sacudida al marcar gol.</summary>
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Porteria"))
