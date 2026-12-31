@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 191b92f94ee296a458772e55e4d10465, type: 3}
   m_Name: Modo2_1vs1
-  m_EditorClassIdentifier: Assembly-CSharp::ModoJuego
+  m_EditorClassIdentifier: Pong::Pong.ModoJuego
   nombre: 1 Jugador vs 1 Jugador
   jugador1: 0
   jugador3: 2

@@ -42,6 +42,8 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 jugadores por equip
 
 Para compilarlo: **File > Build Profiles**, elige la plataforma y pulsa **Build**. Las dos escenas ya están en la lista, con el menú en primer lugar.
 
+Para lanzar los tests: **Window > General > Test Runner**, pestaña **EditMode**, **Run All**.
+
 ## Tecnologías
 
 - Unity 6000.7.1f1
@@ -63,7 +65,8 @@ Assets/
 │   ├── Materials/   Effects (estela) y Physics (rebote de la pelota)
 │   ├── Prefabs/     Paddles, Ball y Field (obstáculos y línea central)
 │   ├── Scenes/      MenuPrincipal y MainScene
-│   └── Scripts/     Core, Paddles, Ball, Field, Camera y UI
+│   ├── Scripts/     Core, Paddles, Ball, Field, Camera y UI
+│   └── Tests/       Pruebas automáticas (EditMode)
 ├── Settings/        Ajustes de URP
 └── TextMesh Pro/    Recursos del paquete
 Packages/         Dependencias de Unity

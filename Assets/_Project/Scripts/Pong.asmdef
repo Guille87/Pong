@@ -1,0 +1,10 @@
+{
+    "name": "Pong",
+    "rootNamespace": "Pong",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true
+}

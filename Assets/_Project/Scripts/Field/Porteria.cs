@@ -1,19 +1,22 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>Zona de gol: avisa cuando entra la pelota.</summary>
-public class Porteria : MonoBehaviour
+namespace Pong
 {
-    [Header("Eventos")]
-    [Tooltip("Qué ocurre al marcar. Enlazar con SumarPuntoP1 o SumarPuntoP2 de GameManager.")]
-    [SerializeField] private UnityEvent alMarcarGol;
-
-    /// <summary>Lanza el evento si lo que entra es la pelota.</summary>
-    private void OnTriggerEnter2D(Collider2D other)
+    /// <summary>Zona de gol: avisa cuando entra la pelota.</summary>
+    public class Porteria : MonoBehaviour
     {
-        if (other.CompareTag("Pelota"))
+        [Header("Eventos")]
+        [Tooltip("Qué ocurre al marcar. Enlazar con SumarPuntoP1 o SumarPuntoP2 de GameManager.")]
+        [SerializeField] private UnityEvent alMarcarGol;
+
+        /// <summary>Lanza el evento si lo que entra es la pelota.</summary>
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            alMarcarGol?.Invoke();
+            if (other.CompareTag("Pelota"))
+            {
+                alMarcarGol?.Invoke();
+            }
         }
     }
 }

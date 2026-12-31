@@ -888,7 +888,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: e6d292d7bcff2694e8197b7b363208a7, type: 2}
   margenClic: 120
 --- !u!1 &468772594
@@ -1249,7 +1249,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: a1fed36a3ad064249b3312061a9754ee, type: 2}
   margenClic: 120
 --- !u!1 &727363044
@@ -1492,7 +1492,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: 8dda936f9cc376e448571018b17d0716, type: 2}
   margenClic: 120
 --- !u!1 &851199308
@@ -1629,7 +1629,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: c4422b1955600c547948a1828f0d75ff, type: 2}
   margenClic: 120
 --- !u!1 &1039238212
@@ -1905,7 +1905,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: 70e6dcc987bb6a445af6a69984d4a72e, type: 2}
   margenClic: 120
 --- !u!1 &1524366019
@@ -2228,7 +2228,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d5a4185971e71d41a5fbdfa49efb1b9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuPrincipalManager
+  m_EditorClassIdentifier: Pong::Pong.MenuPrincipalManager
   cursor: {fileID: 1974616892}
   entrada: {fileID: 1609800693}
   contenedorBotones: {fileID: 468772595}
@@ -2244,7 +2244,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2861501bb7042af4ba3886e16addad5c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntradaMenu
+  m_EditorClassIdentifier: Pong::Pong.EntradaMenu
   confirmar: {fileID: 1874539125812633492, guid: 9f0f9d4a76310c94b925d6f13eaac9cb, type: 3}
   salir: {fileID: 5877452250474639884, guid: 9f0f9d4a76310c94b925d6f13eaac9cb, type: 3}
 --- !u!1 &1809805986
@@ -2381,7 +2381,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: 3f381e2db7986a04382824683c7b7fa4, type: 2}
   margenClic: 120
 --- !u!1 &1974616888
@@ -2472,7 +2472,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7da6e80a25c17b4bbf6c1e9bb3ef7b8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CursorMenu
+  m_EditorClassIdentifier: Pong::Pong.CursorMenu
   margenAdicional: 50
   parpadeos: 4
   intervaloParpadeo: 0.1
@@ -2610,7 +2610,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bb5b1d6d0d3be4e9a961c0d0baf0fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotonModo
+  m_EditorClassIdentifier: Pong::Pong.BotonModo
   modo: {fileID: 11400000, guid: 90843e4007d748a48b355550daae4c63, type: 2}
   margenClic: 120
 --- !u!1 &2024668583
