@@ -4,12 +4,42 @@ using UnityEngine;
 namespace Pong
 {
     /// <summary>
-    /// Opciones del jugador. El volumen se guarda con PlayerPrefs; la resolución y el
-    /// modo de pantalla los recuerda el propio reproductor de Unity.
+    /// Opciones del jugador. Se guardan con PlayerPrefs, salvo la resolución y el modo de
+    /// pantalla, que los recuerda el propio reproductor de Unity.
     /// </summary>
     public static class Ajustes
     {
         private const string ClaveVolumen = "volumen";
+        private const string ClaveSacudida = "sacudida";
+        private const string ClaveEstela = "estela";
+        private const string ClavePuntos = "puntosParaGanar";
+
+        /// <summary>Puntos para ganar mientras el jugador no elija otros.</summary>
+        public const int PuntosPorDefecto = 10;
+
+        /// <summary>Puntos para ganar que se ofrecen en las opciones.</summary>
+        public static readonly int[] PuntosPosibles = { 3, 5, 10, 15, 21 };
+
+        /// <summary>Si la cámara se sacude al golpear un obstáculo y al marcar gol.</summary>
+        public static bool Sacudida
+        {
+            get => PlayerPrefs.GetInt(ClaveSacudida, 1) == 1;
+            set => PlayerPrefs.SetInt(ClaveSacudida, value ? 1 : 0);
+        }
+
+        /// <summary>Si la pelota deja estela.</summary>
+        public static bool Estela
+        {
+            get => PlayerPrefs.GetInt(ClaveEstela, 1) == 1;
+            set => PlayerPrefs.SetInt(ClaveEstela, value ? 1 : 0);
+        }
+
+        /// <summary>Puntos que necesita un lado para ganar la partida.</summary>
+        public static int PuntosParaGanar
+        {
+            get => Mathf.Max(1, PlayerPrefs.GetInt(ClavePuntos, PuntosPorDefecto));
+            set => PlayerPrefs.SetInt(ClavePuntos, Mathf.Max(1, value));
+        }
 
         /// <summary>Volumen general, de 0 a 1. Al cambiarlo se aplica y se guarda.</summary>
         public static float Volumen

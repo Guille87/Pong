@@ -9,7 +9,7 @@ namespace Pong.Tests
     /// <summary>Flujo de la partida sobre la escena real: saque, gol, final y reinicio.</summary>
     public class PartidaTests
     {
-        private const int Meta = 10;
+        private static int Meta => Ajustes.PuntosParaGanar; // La que tenga elegida quien lanza el test
 
         private GameManager partida;
         private PelotaController pelota;
@@ -30,6 +30,20 @@ namespace Pong.Tests
         {
             Assert.AreEqual(EstadoPartida.EsperandoSaque, partida.Estado);
             Assert.IsFalse(pelota.gameObject.activeSelf);
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator SinEstelaLaPelotaNoLaDibuja()
+        {
+            bool anterior = Ajustes.Estela; // Para no cambiar las preferencias de quien lanza el test
+            Ajustes.Estela = false;
+
+            partida.Sacar();
+            bool dibujada = pelota.GetComponent<TrailRenderer>().enabled;
+            Ajustes.Estela = anterior;
+
+            Assert.IsFalse(dibujada);
             yield break;
         }
 

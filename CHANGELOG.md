@@ -8,6 +8,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 - Icono del juego.
 - Pantalla de opciones: pantalla completa, sin bordes o ventana, resolución y volumen.
+- En Opciones se eligen los puntos para ganar y se pueden quitar la sacudida de cámara y la estela.
 
 ### Changed
 

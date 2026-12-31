@@ -43,6 +43,8 @@ namespace Pong
         {
             pelota = GetComponent<PelotaController>();
             if (Camera.main != null) camShake = Camera.main.GetComponent<CameraShake>();
+            // Las opciones solo cambian en el menú, así que basta con mirarlo al cargar la partida
+            if (TryGetComponent(out TrailRenderer estela)) estela.enabled = Ajustes.Estela;
         }
 
         // Suscrito mientras exista: la pelota se desactiva entre partidas
@@ -79,7 +81,7 @@ namespace Pong
 
         private void Sacudir(float duracion, float intensidad)
         {
-            if (camShake != null) camShake.Shake(duracion, intensidad);
+            if (camShake != null && Ajustes.Sacudida) camShake.Shake(duracion, intensidad);
         }
     }
 }
