@@ -59,8 +59,8 @@ Assets/
 │   ├── Audio/       Efectos de sonido
 │   ├── Fonts/       Fuente del juego
 │   ├── Input/       Acciones de los controles
-│   ├── Materials/   Material de la estela y material físico de la pelota
-│   ├── Prefabs/     Palas, pelota, obstáculos y línea central
+│   ├── Materials/   Effects (estela) y Physics (rebote de la pelota)
+│   ├── Prefabs/     Paddles, Ball y Field (obstáculos y línea central)
 │   ├── Scenes/      MenuPrincipal y MainScene
 │   └── Scripts/     Core, Paddles, Ball, Field, Camera y UI
 ├── Settings/        Ajustes de URP
