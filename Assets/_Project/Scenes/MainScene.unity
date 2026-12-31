@@ -4384,6 +4384,7 @@ GameObject:
   - component: {fileID: 2035747924}
   - component: {fileID: 2035747926}
   - component: {fileID: 2035747927}
+  - component: {fileID: 2035747928}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4406,6 +4407,7 @@ MonoBehaviour:
   uiManager: {fileID: 2035747927}
   pelota: {fileID: 1700222535}
   palas: {fileID: 1424685739}
+  entrada: {fileID: 2035747928}
   puntosParaGanar: 10
 --- !u!4 &2035747925
 Transform:
@@ -4465,8 +4467,8 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/MoverPala4[/Keyboard/o,/Keyboard/l]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2035747924}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 2035747928}
+        m_TargetAssemblyTypeName: EntradaPartida, Assembly-CSharp
         m_MethodName: OnLanzar
         m_Mode: 0
         m_Arguments:
@@ -4481,8 +4483,8 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Lanzar[/Keyboard/space]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2035747924}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 2035747928}
+        m_TargetAssemblyTypeName: EntradaPartida, Assembly-CSharp
         m_MethodName: OnReiniciar
         m_Mode: 0
         m_Arguments:
@@ -4497,8 +4499,8 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Reiniciar[/Keyboard/r]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2035747924}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 2035747928}
+        m_TargetAssemblyTypeName: EntradaPartida, Assembly-CSharp
         m_MethodName: OnSalir
         m_Mode: 0
         m_Arguments:
@@ -4533,6 +4535,18 @@ MonoBehaviour:
   tmpWinText: {fileID: 1832725661}
   tmpRestartText: {fileID: 714477136}
   tmpStartText: {fileID: 2012093425}
+--- !u!114 &2035747928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035747923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ae61261511b8045b0a1502ce89f3cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntradaPartida
 --- !u!1001 &2048433506
 PrefabInstance:
   m_ObjectHideFlags: 0
