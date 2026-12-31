@@ -19,6 +19,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI tmpStartText;
 
     /// <summary>Escribe los puntos de cada lado.</summary>
+    /// <param name="p1">Puntos de la izquierda.</param>
+    /// <param name="p2">Puntos de la derecha.</param>
     public void ActualizarPuntuacion(int p1, int p2)
     {
         tmpScoreP1.text = p1.ToString();
@@ -26,12 +28,14 @@ public class UIManager : MonoBehaviour
     }
     
     /// <summary>Muestra u oculta la instrucción de saque.</summary>
+    /// <param name="visible">True para mostrarla.</param>
     public void ToggleStartText(bool visible)
     {
         tmpStartText.gameObject.SetActive(visible);
     }
 
     /// <summary>Anuncia el ganador (1 izquierda, 2 derecha), en plural si se juega por equipos.</summary>
+    /// <param name="ganador">1 izquierda, 2 derecha.</param>
     public void MostrarMensajeVictoria(int ganador)
     {
         tmpWinText.gameObject.SetActive(true);

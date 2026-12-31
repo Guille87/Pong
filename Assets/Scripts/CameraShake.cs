@@ -9,7 +9,6 @@ public class CameraShake : MonoBehaviour
 {
     private Vector3 posicionOriginal;
 
-    /// <summary>Recuerda la posición de la cámara para devolverla al terminar.</summary>
     void Awake()
     {
         posicionOriginal = transform.localPosition;
@@ -19,6 +18,8 @@ public class CameraShake : MonoBehaviour
     /// Inicia una sacudida y cancela la anterior.
     /// duracion en segundos; intensidad en unidades del mundo.
     /// </summary>
+    /// <param name="duracion">Tiempo que dura, en segundos.</param>
+    /// <param name="intensidad">Desplazamiento máximo, en unidades del mundo.</param>
     public void Shake(float duracion, float intensidad)
     {
         StopAllCoroutines();

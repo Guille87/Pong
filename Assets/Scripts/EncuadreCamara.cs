@@ -10,8 +10,10 @@ public class EncuadreCamara : MonoBehaviour
 {
     [Header("Proporción de diseño")]
     [Tooltip("Parte horizontal de la proporción con la que se diseñó el campo (16 en 16:9).")]
+    [Min(0.1f)]
     [SerializeField] private float anchoDiseno = 16f;
     [Tooltip("Parte vertical de la proporción con la que se diseñó el campo (9 en 16:9).")]
+    [Min(0.1f)]
     [SerializeField] private float altoDiseno = 9f;
 
     private Camera camara;

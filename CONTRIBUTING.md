@@ -10,9 +10,9 @@
 
 ## Código
 
-- Clases, métodos y funciones en C# llevan `/// <summary>`.
-- Los campos `[SerializeField]` llevan `[Tooltip]`, y `[Header]` para agruparlos en el Inspector.
-- Se documenta lo nuevo y lo que se toque; al cambiar el comportamiento, se actualiza su texto.
+- `/// <summary>` en clases, métodos públicos, propiedades y sistemas importantes; con `<param>` y `<returns>` cuando los haya. No hace falta en cada variable ni en lo evidente.
+- Los campos `[SerializeField]` llevan `[Tooltip]`, `[Header]` para agruparlos y `[Min]` o `[Range]` si hay valores que no tienen sentido.
+- Al cambiar el comportamiento, se actualiza su texto. Al renombrar un campo serializado, `[FormerlySerializedAs]`.
 
 ## Versiones
 

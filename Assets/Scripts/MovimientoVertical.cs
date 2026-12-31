@@ -9,6 +9,7 @@ public class MovimientoVertical : MonoBehaviour
 {
     [Header("Movimiento")]
     [Tooltip("Velocidad del obstáculo, en unidades por segundo.")]
+    [Min(0f)]
     [SerializeField] private float velocidad = 2f;
     [Tooltip("Altura a partir de la cual empieza a bajar.")]
     [SerializeField] private float rangoSuperior = 3f;
@@ -19,7 +20,6 @@ public class MovimientoVertical : MonoBehaviour
 
     private Rigidbody2D rb;
 
-    /// <summary>Obtiene el cuerpo físico del obstáculo.</summary>
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();

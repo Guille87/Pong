@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Ajustes")]
     [Tooltip("Puntos que necesita un lado para ganar la partida.")]
+    [Min(1)]
     [SerializeField] private int puntosParaGanar = 10;
 
     private int p1Score;
@@ -75,12 +76,14 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>Entrada de reinicio: solo actúa con la partida terminada.</summary>
+    /// <param name="context">Contexto de la acción de reinicio.</param>
     public void OnReiniciar(InputAction.CallbackContext context)
     {
         if (context.started && partidaTerminada) ReiniciarPartida();
     }
 
     /// <summary>Entrada de salida: vuelve al menú; el juego se cierra desde allí.</summary>
+    /// <param name="context">Contexto de la acción de salida.</param>
     public void OnSalir(InputAction.CallbackContext context)
     {
         // Desde la partida se vuelve al menú; el juego se cierra desde allí
@@ -88,6 +91,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>Entrada de saque: inicia la partida hacia un lado al azar.</summary>
+    /// <param name="context">Contexto de la acción de saque.</param>
     public void OnLanzar(InputAction.CallbackContext context)
     {
         if (context.started && !juegoEnCurso && !partidaTerminada)
@@ -101,7 +105,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>Vuelve al estado previo al primer saque.</summary>
     private void ReiniciarPartida()
     {
         PrepararMenuInicio();

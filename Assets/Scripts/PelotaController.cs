@@ -14,12 +14,16 @@ public class PelotaController : MonoBehaviour
 
     [Header("Física")]
     [Tooltip("Rapidez de la pelota al sacar, en unidades por segundo.")]
+    [Min(0f)]
     [SerializeField] private float fuerzaInicial = 10f;
     [Tooltip("Factor por el que se multiplica la rapidez en cada golpe de pala.")]
+    [Min(0f)]
     [SerializeField] private float multiplicadorVelocidad = 1.05f;
     [Tooltip("Tope de rapidez, para evitar errores de física.")]
+    [Min(0f)]
     [SerializeField] private float velocidadMaxima = 25f;
     [Tooltip("Espera antes del saque, en segundos.")]
+    [Min(0f)]
     [SerializeField] private float delayLanzamiento = 1f;
 
     Rigidbody2D rb;
@@ -31,7 +35,6 @@ public class PelotaController : MonoBehaviour
     private const float MIN_ANG = 25f;
     private const float MAX_ANG = 40f;
 
-    /// <summary>Obtiene el cuerpo físico y la sacudida de la cámara.</summary>
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -51,6 +54,7 @@ public class PelotaController : MonoBehaviour
     }
 
     /// <summary>Saca desde el centro hacia un lado: 1 derecha, -1 izquierda.</summary>
+    /// <param name="direccionX">1 hacia la derecha, -1 hacia la izquierda.</param>
     public void LanzarDesdeCentro(int direccionX)
     {
         // Si ya había una corrutina en marcha, la cancelamos para evitar duplicar velocidad

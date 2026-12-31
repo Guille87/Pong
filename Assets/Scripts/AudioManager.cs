@@ -25,6 +25,8 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>Reproduce un clip una vez, sin cortar los que ya suenan. Ignora clips nulos.</summary>
+    /// <param name="clip">Sonido que se reproduce.</param>
+    /// <param name="volume">Volumen de 0 a 1.</param>
     public void PlaySound(AudioClip clip, float volume = 1f)
     {
         if (clip != null) audioSource.PlayOneShot(clip, volume);

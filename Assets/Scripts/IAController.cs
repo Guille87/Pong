@@ -6,8 +6,10 @@ public class IAController : MonoBehaviour
 {
     [Header("Comportamiento de la IA")]
     [Tooltip("Velocidad máxima de la pala, en unidades por segundo.")]
+    [Min(0f)]
     [SerializeField] private float velocidad = 10f;
     [Tooltip("Distancia vertical a la pelota que la IA da por buena. Más alto, más fácil de batir.")]
+    [Min(0f)]
     [SerializeField] private float margenError = 0.2f;
 
     private Transform pelota;
@@ -15,7 +17,6 @@ public class IAController : MonoBehaviour
     private bool esEquipoIzquierdo;
     private PalaMotor motor;
 
-    /// <summary>Obtiene el motor que mueve la pala.</summary>
     void Awake()
     {
         motor = GetComponent<PalaMotor>();

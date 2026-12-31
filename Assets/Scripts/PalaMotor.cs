@@ -19,13 +19,13 @@ public class PalaMotor : MonoBehaviour
     /// <summary>Altura actual de la pala según la física.</summary>
     public float PosicionY => rb.position.y;
 
-    /// <summary>Obtiene el cuerpo físico de la pala.</summary>
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
     /// <summary>Avanza la distancia indicada (con signo). Llamar desde FixedUpdate.</summary>
+    /// <param name="distancia">Unidades a recorrer: positivo sube, negativo baja.</param>
     public void Desplazar(float distancia)
     {
         Vector2 posicion = rb.position;
@@ -34,6 +34,7 @@ public class PalaMotor : MonoBehaviour
     }
 
     /// <summary>Coloca la pala de golpe, sin interpolar. Sirve aunque la pala esté desactivada.</summary>
+    /// <param name="posicion">Posición del mundo donde queda la pala.</param>
     public void Colocar(Vector3 posicion)
     {
         GetComponent<Rigidbody2D>().position = posicion;

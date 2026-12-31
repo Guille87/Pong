@@ -22,8 +22,10 @@ public class MenuPrincipalManager : MonoBehaviour
 
     [Header("Efecto Selección")]
     [Tooltip("Veces que parpadea el cursor antes de cargar la partida.")]
+    [Min(0)]
     [SerializeField] private int parpadeos = 4;
     [Tooltip("Duración de cada medio parpadeo, en segundos.")]
+    [Min(0f)]
     [SerializeField] private float intervaloParpadeo = 0.1f;
 
     private GameObject ultimoSeleccionado;
@@ -193,6 +195,7 @@ public class MenuPrincipalManager : MonoBehaviour
     /// Guarda en GameSettings el modo de juego (del 1 al 7).
     /// Lo llama el OnClick de cada botón desde el Inspector.
     /// </summary>
+    /// <param name="modoID">Número del modo, del 1 al 7.</param>
     public void SeleccionarModo(int modoID)
     {
         // Usamos un switch para configurar GameSettings según el botón pulsado
