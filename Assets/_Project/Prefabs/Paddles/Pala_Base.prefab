@@ -241,6 +241,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Pong::Pong.IAController
   velocidad: 10
   margenError: 0.2
+  tiempoReaccion: 0.18
+  errorMaximo: 0.6
+  distanciaErrorMaximo: 12
+  alturaRebote: 4.72
 --- !u!50 &8788224918330711367
 Rigidbody2D:
   serializedVersion: 5

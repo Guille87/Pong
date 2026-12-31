@@ -13,7 +13,7 @@ Versión del clásico Pong en 2D hecha con Unity, para 1 o 2 personas, contra la
 ## Características
 
 - Tres modos de juego: un jugador contra la CPU, dos jugadores uno contra otro y dos jugadores en cooperativo contra la CPU.
-- CPU que persigue la pelota cuando la tiene delante y vuelve al centro cuando la tiene detrás.
+- CPU que calcula dónde llegará la pelota, tarda en reaccionar, a veces se equivoca y vuelve al centro cuando la pelota se aleja.
 - La pelota acelera con cada golpe de pala, hasta una velocidad máxima, y deja estela.
 - Obstáculos circulares, fijos y móviles.
 - Sacudida de cámara al golpear un obstáculo y al marcar gol.
