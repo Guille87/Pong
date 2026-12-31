@@ -22,8 +22,7 @@ Ideas y funcionalidades grandes a medio y largo plazo, sin fechas y sin compromi
 ### Juego
 
 - Límites del campo visibles: con el fondo y las franjas en negro no se ve bien hasta dónde llega cada pala.
-- CPU más humana: que tarde en reaccionar, calcule mal a veces y no siga la pelota como un robot.
-- Modo con un jugador y un compañero CPU en cada equipo, cuando la CPU sea más humana.
+- Modo con un jugador y un compañero CPU en cada equipo.
 - Niveles de dificultad de la CPU.
 - Partidas de cuatro personas (quizá con mandos, o en línea).
 - Música.
